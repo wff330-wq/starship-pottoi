@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港蒲台島 Starship 商業火箭發射場深化總平面規劃 (v3.0 客運大樓與支架物流版)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- MapLibre GL JS v4.7.1 (Zero API Key Required) -->
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <!-- Fonts: Inter, Noto Sans HK & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+HK:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #080d1a;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Noto Sans HK', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.35); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: rgba(10, 17, 32, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    /* MapLibre UI Dark Theme Overrides */
+    .maplibregl-ctrl-group {
+      background: rgba(10, 17, 32, 0.92) !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+      border-radius: 10px !important;
+      overflow: hidden;
+    }
+    .maplibregl-ctrl-group button {
+      background: transparent !important;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15) !important;
+    }
+    .maplibregl-ctrl-group button:hover {
+      background: rgba(51, 65, 85, 0.72) !important;
+    }
+    .maplibregl-ctrl-icon {
+      filter: invert(0.92);
+    }
+    .maplibregl-ctrl-scale {
+      background: rgba(10, 17, 32, 0.9) !important;
+      color: #f8fafc !important;
+      border: 2px solid #38bdf8 !important;
+      border-top: none !important;
+      border-radius: 0 0 4px 4px;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 11px !important;
+      font-weight: 600;
+      padding: 1px 6px !important;
+    }
+    .maplibregl-popup-content {
+      background: rgba(10, 17, 32, 0.96) !important;
+      color: #f1f5f9 !important;
+      border: 1px solid rgba(56, 189, 248, 0.45) !important;
+      border-radius: 12px !important;
+      padding: 12px 14px !important;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.7) !important;
+      max-width: 350px;
+    }
+    .maplibregl-popup-tip {
+      border-top-color: rgba(10, 17, 32, 0.96) !important;
+      border-bottom-color: rgba(10, 17, 32, 0.96) !important;
+    }
+    .maplibregl-popup-close-button {
+      color: #94a3b8 !important;
+      font-size: 16px !important;
+      padding: 4px 8px !important;
+    }
+    .maplibregl-popup-close-button:hover {
+      color: #ffffff !important;
+      background: transparent !important;
+    }
+
+    /* Landmark & Zone Floating Tags */
+    .landmark-tag {
+      background: rgba(10, 17, 32, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .landmark-tag.preserved {
+      border-color: rgba(52, 211, 153, 0.8);
+      background: rgba(6, 78, 59, 0.85);
+      color: #d1fae5;
+    }
+    .landmark-tag.infra {
+      border-color: rgba(56, 189, 248, 0.68);
+      color: #e0f2fe;
+    }
+    .landmark-tag.warning {
+      border-color: rgba(251, 146, 60, 0.82);
+      background: rgba(124, 45, 18, 0.88);
+      color: #ffedd5;
+    }
+    .landmark-tag.pax {
+      border-color: rgba(52, 211, 153, 0.9);
+      background: rgba(4, 120, 87, 0.9);
+      color: #ecfdf5;
+    }
+    .landmark-tag.cradle {
+      border-color: rgba(250, 204, 21, 0.9);
+      background: rgba(113, 63, 18, 0.9);
+      color: #fef9c3;
+    }
+    .measure-cursor canvas {
+      cursor: crosshair !important;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen relative select-none">
+
+  <!-- ==================== TOP ENGINEERING TOOLBAR ==================== -->
+  <header class="glass-panel z-30 px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 border-b border-slate-700/70">
+    <!-- Title Block -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 via-sky-600 to-indigo-700 flex items-center justify-center font-bold text-white text-xs shadow-lg shrink-0 border border-emerald-300/40">
+        v3.0
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-xs sm:text-sm font-bold text-white truncate">
+          香港蒲台島 Starship 發射場深化規劃：客運大樓 × 支架物流
+        </h1>
+        <p class="text-[10px] text-sky-300/90 truncate font-medium">
+          延續 v2.0 免大填海・依山而建｜新增機場級客運站 (Zone P) 與單向分流支架閉環 (Zone F)
+        </p>
+      </div>
+    </div>
+
+    <!-- Camera Presets -->
+    <div class="flex items-center gap-1 bg-slate-900/85 p-1 rounded-lg border border-slate-700/70 overflow-x-auto max-w-full">
+      <button onclick="flyPreset('gmaps3d')" id="btn-preset-gmaps3d" class="preset-btn px-2 py-1 rounded-md text-[11px] font-medium bg-sky-600 text-white shadow-sm whitespace-nowrap transition">
+        📸 3D 全島鳥瞰
+      </button>
+      <button onclick="flyPreset('plan2d')" id="btn-preset-plan2d" class="preset-btn px-2 py-1 rounded-md text-[11px] font-medium text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">
+        🗺️ 2D 正射總圖
+      </button>
+      <button onclick="flyPreset('zoneP')" id="btn-preset-zoneP" class="preset-btn px-2 py-1 rounded-md text-[11px] font-medium text-emerald-300 hover:text-white hover:bg-emerald-900/60 whitespace-nowrap transition">
+        🛫 乘客客運大樓 (P)
+      </button>
+      <button onclick="flyPreset('zoneF')" id="btn-preset-zoneF" class="preset-btn px-2 py-1 rounded-md text-[11px] font-medium text-amber-300 hover:text-white hover:bg-amber-900/60 whitespace-nowrap transition">
+        🏗️ 支架與物流閉環 (F)
+      </button>
+      <button onclick="flyPreset('zoneA')" id="btn-preset-zoneA" class="preset-btn px-2 py-1 rounded-md text-[11px] font-medium text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">
+        🚀 雙塔與 110m 登機臂
+      </button>
+      <button onclick="flyPreset('zoneC')" id="btn-preset-zoneC" class="preset-btn px-2 py-1 rounded-md text-[11px] font-medium text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">
+        ⚡ 山後製氧・FSU
+      </button>
+      <button onclick="flyPreset('compare')" id="btn-preset-compare" class="preset-btn px-2 py-1 rounded-md text-[11px] font-medium text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">
+        🔍 對比 5.25 km²
+      </button>
+    </div>
+
+    <!-- Action Controls -->
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <button id="btn-flow-anim" onclick="toggleFlowAnimation()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-teal-600/90 hover:bg-teal-500 text-white border border-teal-400/40 transition whitespace-nowrap">
+        ▶️ 動線模擬：開
+      </button>
+      <button id="btn-terrain" onclick="toggleTerrain()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-400/40 transition whitespace-nowrap">
+        ⛰️ 3D 地形：開
+      </button>
+      <button id="btn-measure" onclick="toggleMeasure()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/70 transition whitespace-nowrap">
+        📏 量度
+      </button>
+      <button onclick="openFlowModal('pax')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-600/90 hover:bg-amber-500 text-white border border-amber-400/50 transition whitespace-nowrap">
+        🚶🏗️ 流程與支架詳解
+      </button>
+      <button id="btn-section" onclick="toggleSectionDrawer()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/70 transition whitespace-nowrap">
+        📐 立體橫切面
+      </button>
+      <button onclick="openTableModal()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600/90 hover:bg-indigo-500 text-white border border-indigo-400/40 transition whitespace-nowrap">
+        📋 面積表 / CSV
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN MAP VIEWPORT ==================== -->
+  <div class="flex-1 relative w-full h-full overflow-hidden">
+    <div id="map" class="w-full h-full"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 glass-panel border border-emerald-400/50 text-emerald-200 px-4 py-2 rounded-xl text-xs font-semibold shadow-2xl transition">
+      訊息
+    </div>
+
+    <!-- LEFT COLLAPSIBLE LAYER & BASEMAP CONTROL -->
+    <div class="absolute top-3 left-3 z-20 flex flex-col items-start max-w-[280px] max-h-[calc(100%-64px)]">
+      <button onclick="togglePanel('left-panel-body')" class="glass-panel px-3 py-1.5 rounded-xl text-xs font-bold text-white flex items-center gap-2 hover:bg-slate-800/90 shadow-lg mb-1.5">
+        <span>🗺️ 底圖與工程圖層開關</span>
+        <span id="left-chevron" class="text-[10px] text-slate-400">▼</span>
+      </button>
+
+      <div id="left-panel-body" class="glass-panel rounded-xl p-3 shadow-2xl w-[274px] space-y-3 text-xs overflow-y-auto max-h-[calc(100vh-145px)]">
+        <!-- Basemap Selector -->
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">衛星及地形底圖 (免 API Key)</div>
+          <div class="grid grid-cols-1 gap-1">
+            <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-800/75 hover:bg-slate-700/75 cursor-pointer border border-slate-700/60">
+              <input type="radio" name="basemap" value="esri-sat" checked onchange="switchBasemap(this.value)" class="accent-sky-500">
+              <span class="text-slate-100">Esri 高清衛星影像 (預設)</span>
+            </label>
+            <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-800/75 hover:bg-slate-700/75 cursor-pointer border border-slate-700/60">
+              <input type="radio" name="basemap" value="hk-landsd" onchange="switchBasemap(this.value)" class="accent-sky-500">
+              <span class="text-slate-100">香港地政總署航攝衛星圖</span>
+            </label>
+            <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-800/75 hover:bg-slate-700/75 cursor-pointer border border-slate-700/60">
+              <input type="radio" name="basemap" value="esri-topo" onchange="switchBasemap(this.value)" class="accent-sky-500">
+              <span class="text-slate-100">Esri 地形等高線圖</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3D Exaggeration Slider -->
+        <div class="border-t border-slate-700/60 pt-2">
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+            <span class="font-bold uppercase tracking-wider">3D 地形垂直誇張</span>
+            <span id="exag-val" class="font-mono-num text-sky-300 font-semibold">1.15x</span>
+          </div>
+          <input type="range" min="0.5" max="2.0" step="0.05" value="1.15" oninput="setTerrainExaggeration(this.value)" class="w-full accent-sky-500 cursor-pointer">
+        </div>
+
+        <!-- NEW v3.0 HIGHLIGHTED LAYERS: PASSENGER TERMINAL & CRADLE LOGISTICS -->
+        <div class="border-t border-emerald-500/40 pt-2 bg-slate-900/55 -mx-1.5 px-1.5 py-2 rounded-lg">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5 flex items-center justify-between">
+            <span>✨ v3.0 新增：客運與支架系統</span>
+          </div>
+          <div class="space-y-1.5 text-[11px]">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white font-medium text-emerald-100">
+              <input type="checkbox" checked onchange="toggleLayerGroup('zoneP', this.checked)" class="accent-emerald-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block shrink-0"></span>
+              <span>Zone P 客運大樓・穿山站・110m 登機臂</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white font-medium text-emerald-200">
+              <input type="checkbox" checked onchange="toggleLayerGroup('paxFlow', this.checked)" class="accent-emerald-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 inline-block shrink-0"></span>
+              <span>乘客動線 (碼頭/機坪→大樓→地下專列)</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white font-medium text-amber-100">
+              <input type="checkbox" checked onchange="toggleLayerGroup('zoneF', this.checked)" class="accent-amber-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block shrink-0"></span>
+              <span>Zone F 支架庫・預冷站・3D 電動支架</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white font-medium text-amber-200">
+              <input type="checkbox" checked onchange="toggleLayerGroup('cradleFlow', this.checked)" class="accent-amber-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-full border-2 border-amber-400 bg-cyan-400 inline-block shrink-0"></span>
+              <span>支架分流路線 (重載外環 vs 空支架內環)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Existing v2.0 Core Engineering Zones -->
+        <div class="border-t border-slate-700/60 pt-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">原有 v2.0 核心分區 (1:1 3D)</div>
+          <div class="space-y-1.5 text-[11px]">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLayerGroup('zoneA', this.checked)" class="accent-orange-500 rounded">
+              <span class="w-2.5 h-2.5 rounded-sm bg-orange-500 inline-block shrink-0"></span>
+              <span>Zone A 發射塔・導流槽・回收・過冷</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLayerGroup('zoneB', this.checked)" class="accent-purple-500 rounded">
+              <span class="w-2.5 h-2.5 rounded-sm bg-purple-500 inline-block shrink-0"></span>
+              <span>Zone B 貫山管廊・岩洞控制・消防</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLayerGroup('zoneC', this.checked)" class="accent-sky-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-sm bg-sky-400 inline-block shrink-0"></span>
+              <span>Zone C 製氧・電廠・FSU・海纜站</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLayerGroup('zoneD', this.checked)" class="accent-slate-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-sm bg-slate-400 inline-block shrink-0"></span>
+              <span>Zone D 碼頭・防波堤・港池・機坪</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Systems, Safety & Conservation -->
+        <div class="border-t border-slate-700/60 pt-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">系統管網・安全・保育</div>
+          <div class="space-y-1.5 text-[11px]">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLayerGroup('evac', this.checked)" class="accent-rose-500 rounded">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block shrink-0"></span>
+              <span>消防車道與緊急逃生疏散路線</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLayerGroup('cable', this.checked)" class="accent-yellow-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block shrink-0"></span>
+              <span>132/400kV 海底電纜及光纖走廊</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLayerGroup('safety', this.checked)" class="accent-orange-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-full border border-orange-400 inline-block shrink-0"></span>
+              <span>安全距離圈・發射及回收彈道</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLayerGroup('conservation', this.checked)" class="accent-emerald-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-sm border border-emerald-400 bg-emerald-500/35 inline-block shrink-0"></span>
+              <span class="text-emerald-300">保育與古蹟保護區 (石刻/大灣/昂裝)</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" id="chk-old525" onchange="toggleLayerGroup('old525', this.checked)" class="accent-red-500 rounded">
+              <span class="w-2.5 h-2.5 rounded-sm border border-red-400 bg-red-500/30 inline-block shrink-0"></span>
+              <span class="text-red-300 font-medium">對比：舊 5.25 km² 大填海方案</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLayerGroup('refs', this.checked)" class="accent-lime-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-sm bg-lime-500 inline-block shrink-0"></span>
+              <span>空間參照 (FIFA 足球場 & B777)</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+              <input type="checkbox" checked onchange="toggleLandmarks(this.checked)" class="accent-teal-400 rounded">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-400 inline-block shrink-0"></span>
+              <span>蒲台島真實地標與分區標籤</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE MEASURE HUD -->
+    <div id="measure-hud" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-xl px-4 py-2 shadow-2xl border border-amber-400/60 flex flex-wrap items-center gap-3 text-xs">
+      <div class="flex items-center gap-1.5">
+        <span class="text-amber-400 font-bold">📏 測地線量度</span>
+        <span class="text-slate-300 hidden md:inline">點擊地圖新增節點 (3點以上顯示面積)</span>
+      </div>
+      <div class="font-mono-num text-white bg-slate-900/90 px-2.5 py-1 rounded-lg border border-slate-700">
+        距離：<strong id="meas-dist" class="text-amber-300">0 m</strong>
+        <span id="meas-area-wrap" class="hidden ml-2 pl-2 border-l border-slate-600">
+          面積：<strong id="meas-area" class="text-emerald-300">0 m²</strong>
+        </span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="undoMeasure()" class="px-2 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white text-[11px]">復原</button>
+        <button onclick="clearMeasure()" class="px-2 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white text-[11px]">清除</button>
+        <button onclick="toggleMeasure()" class="px-2 py-1 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-semibold">完成</button>
+      </div>
+    </div>
+
+    <!-- RIGHT COLLAPSIBLE ENGINEERING SCHEDULE & KPI PANEL -->
+    <aside class="absolute top-3 right-3 z-20 flex flex-col items-end max-h-[calc(100%-64px)]">
+      <button onclick="togglePanel('right-panel-body')" class="glass-panel px-3 py-1.5 rounded-xl text-xs font-bold text-white flex items-center gap-2 hover:bg-slate-800/90 shadow-lg mb-1.5">
+        <span>📊 設施清單・尺寸與面積 (23 項)</span>
+        <span id="right-chevron" class="text-[10px] text-slate-400">▼</span>
+      </button>
+
+      <div id="right-panel-body" class="glass-panel rounded-xl shadow-2xl w-[325px] sm:w-[385px] flex flex-col max-h-[calc(100vh-145px)] overflow-hidden">
+        <!-- Dynamic KPI Summary Grid -->
+        <div class="p-3 border-b border-slate-700/60 grid grid-cols-2 gap-2 shrink-0 bg-slate-900/55">
+          <div class="bg-slate-800/75 rounded-lg p-2 border border-slate-700/60">
+            <div class="text-[10px] text-slate-400">陸面工程／微整地總面積</div>
+            <div id="kpi-surface" class="text-sm font-bold text-white font-mono-num">-- km²</div>
+            <div id="kpi-surface-ha" class="text-[10px] text-sky-300 font-mono-num">-- ha</div>
+          </div>
+          <div class="bg-slate-800/75 rounded-lg p-2 border border-emerald-500/35">
+            <div class="text-[10px] text-slate-400">對比舊 5.25 km² 填海</div>
+            <div id="kpi-saved" class="text-sm font-bold text-emerald-400 font-mono-num">慳地 --%</div>
+            <div class="text-[10px] text-emerald-200/80">人車 3D 零交叉・零填海保育</div>
+          </div>
+          <div class="bg-slate-800/75 rounded-lg p-2 border border-slate-700/60">
+            <div class="text-[10px] text-slate-400">海上浮式 & 遮蔽港池 (零填海)</div>
+            <div id="kpi-water" class="text-xs font-bold text-teal-300 font-mono-num">-- ha</div>
+          </div>
+          <div class="bg-slate-800/75 rounded-lg p-2 border border-slate-700/60">
+            <div class="text-[10px] text-slate-400">地下隧道 & 岩洞 (含客運專列)</div>
+            <div id="kpi-underground" class="text-xs font-bold text-purple-300 font-mono-num">-- ha</div>
+          </div>
+        </div>
+
+        <!-- Zone Filter Tabs -->
+        <div class="px-2.5 pt-2 pb-1.5 border-b border-slate-700/50 flex items-center gap-1 overflow-x-auto shrink-0 bg-slate-900/40">
+          <button onclick="filterZone('ALL')" id="tab-ALL" class="zone-tab px-2 py-1 rounded-md text-[10.5px] font-semibold bg-sky-600 text-white whitespace-nowrap">全部 (23)</button>
+          <button onclick="filterZone('Zone P')" id="tab-Zone P" class="zone-tab px-2 py-1 rounded-md text-[10.5px] font-semibold text-emerald-300 hover:bg-slate-800 whitespace-nowrap">✨ P 客運</button>
+          <button onclick="filterZone('Zone F')" id="tab-Zone F" class="zone-tab px-2 py-1 rounded-md text-[10.5px] font-semibold text-amber-300 hover:bg-slate-800 whitespace-nowrap">✨ F 支架</button>
+          <button onclick="filterZone('Zone A')" id="tab-Zone A" class="zone-tab px-2 py-1 rounded-md text-[10.5px] font-medium text-slate-300 hover:bg-slate-800 whitespace-nowrap">A 發射</button>
+          <button onclick="filterZone('Zone B')" id="tab-Zone B" class="zone-tab px-2 py-1 rounded-md text-[10.5px] font-medium text-slate-300 hover:bg-slate-800 whitespace-nowrap">B 岩洞</button>
+          <button onclick="filterZone('Zone C')" id="tab-Zone C" class="zone-tab px-2 py-1 rounded-md text-[10.5px] font-medium text-slate-300 hover:bg-slate-800 whitespace-nowrap">C 能源</button>
+          <button onclick="filterZone('Zone D')" id="tab-Zone D" class="zone-tab px-2 py-1 rounded-md text-[10.5px] font-medium text-slate-300 hover:bg-slate-800 whitespace-nowrap">D 交通</button>
+          <button onclick="filterZone('Zone E')" id="tab-Zone E" class="zone-tab px-2 py-1 rounded-md text-[10.5px] font-medium text-teal-300 hover:bg-slate-800 whitespace-nowrap">E 保育</button>
+        </div>
+
+        <!-- Scrollable Facility Schedule -->
+        <div id="schedule-list" class="flex-1 overflow-y-auto p-2.5 space-y-2 text-xs">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- BOTTOM-LEFT LIVE TELEMETRY & FLOW LEGEND BAR -->
+    <div class="absolute bottom-3 left-3 z-20 glass-panel rounded-lg px-3 py-1.5 text-[10.5px] text-slate-300 flex flex-wrap items-center gap-3 pointer-events-none max-w-[calc(100%-175px)]">
+      <span class="font-mono-num">WGS84: <strong id="status-coords" class="text-white">22.1648°N, 114.2642°E</strong></span>
+      <span class="hidden sm:inline text-slate-600">|</span>
+      <span class="flex items-center gap-1"><span class="w-2.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><strong class="text-emerald-300">乘客地下專列</strong></span>
+      <span class="flex items-center gap-1"><span class="w-2.5 h-1.5 rounded-full bg-amber-400 inline-block"></span><strong class="text-amber-300">重載支架外環</strong></span>
+      <span class="flex items-center gap-1"><span class="w-2.5 h-1.5 rounded-full bg-cyan-400 inline-block"></span><strong class="text-cyan-300">空支架回程內環</strong></span>
+      <span class="hidden lg:inline text-slate-600">|</span>
+      <span class="hidden lg:inline font-mono-num">Z:<strong id="status-zoom" class="text-sky-300">14.4</strong> P:<strong id="status-pitch" class="text-sky-300">58°</strong></span>
+    </div>
+
+    <!-- EXPANDABLE BOTTOM 3D GRADE-SEPARATION CROSS-SECTION DRAWER (A–A', 1,800 m) -->
+    <div id="section-drawer" class="hidden absolute bottom-0 left-0 right-0 z-30 glass-panel border-t border-emerald-500/50 shadow-2xl flex flex-col" style="height: 335px;">
+      <div class="px-4 py-2 border-b border-slate-700/70 flex flex-wrap items-center justify-between gap-2 bg-slate-900/88 shrink-0">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-white">📐 貫山立體分流橫切面圖 (Section A–A'｜1,800 m)</span>
+          <span class="hidden lg:inline text-[11px] text-emerald-300">清晰展示「乘客走地下專列 (-25m) 直上 110m 高空登機臂」與「重型支架走地面 (+8m)」100% 零交叉</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-sec-1x" onclick="setSectionScale(1)" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-600 text-white">1:1 真實比例</button>
+          <button id="btn-sec-2x" onclick="setSectionScale(2)" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-700 text-slate-300 hover:text-white">2x 垂直誇張</button>
+          <button onclick="toggleSectionDrawer()" class="ml-1 text-slate-400 hover:text-white text-sm font-bold px-1.5">✕</button>
+        </div>
+      </div>
+      <div class="flex-1 w-full overflow-hidden bg-[#070b16] p-2">
+        <svg id="section-svg" class="w-full h-full" viewBox="0 0 1260 260" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PASSENGER FLOW & CRADLE LOGISTICS MODAL ==================== -->
+  <div id="flow-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-emerald-500/40">
+      <div class="px-5 py-3.5 border-b border-slate-700/70 bg-slate-900/90 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🚶🏗️</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">v3.0 深化系統工程詳解：機場級乘客動線 × 支架夾具與分流物流</h2>
+            <p class="text-[11px] text-slate-400">全立體人車隔離設計・零交叉衝突・維持蒲台島「唔大填海、依山而建」原則</p>
+          </div>
+        </div>
+        <button onclick="closeFlowModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white">✕ 關閉</button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="px-5 pt-2.5 border-b border-slate-700/60 bg-slate-900/50 flex gap-2 shrink-0">
+        <button id="ftab-pax" onclick="switchFlowTab('pax')" class="px-3.5 py-2 rounded-t-lg text-xs font-bold bg-emerald-600/90 text-white border-t border-x border-emerald-400/50">
+          🛫 1. 乘客客運大樓與登艦流程 (Zone P)
+        </button>
+        <button id="ftab-cradle" onclick="switchFlowTab('cradle')" class="px-3.5 py-2 rounded-t-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white border-t border-x border-slate-700/70">
+          🏗️ 2. 支架構造設計與重載/空載分流閉環 (Zone F)
+        </button>
+      </div>
+
+      <!-- Tab 1: Passenger Terminal & Flow -->
+      <div id="flow-content-pax" class="flex-1 overflow-y-auto p-5 space-y-4 text-xs text-slate-200">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-slate-900/80 border border-emerald-500/35 rounded-xl p-3.5">
+            <div class="text-emerald-300 font-bold mb-1">選址邏輯：西北背風山影區</div>
+            <p class="text-slate-300 leading-relaxed">
+              客運大樓（<strong>P1</strong>）設於西北螺洲門斜坡（<strong>D2 碼頭</strong>與 <strong>D3 直升機/eVTOL 坪</strong>之間），距離東南雙發射塔逾 <strong>1.78 km</strong>，隔著 242m 花崗岩主峰，發射噪音與防爆風險最低，同時面向螺洲優美海景。
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-sky-500/35 rounded-xl p-3.5">
+            <div class="text-sky-300 font-bold mb-1">雙聯運零淋雨接駁</div>
+            <p class="text-slate-300 leading-relaxed">
+              中環／香港仔／機場高速船靠泊 <strong>D2</strong> 後，經 220m 全封閉自動步道連廊 3 分鐘入大樓；VIP 搭 12 分鐘 eVTOL／直升機降落 <strong>D3</strong>，經 180m 專屬電動擺渡廊道無縫接駁。
+            </p>
+          </div>
+          <div class="bg-slate-900/80 border border-purple-500/35 rounded-xl p-3.5">
+            <div class="text-purple-300 font-bold mb-1">3D 立體零交叉登艦</div>
+            <p class="text-slate-300 leading-relaxed">
+              乘客絕不踏足山前地面重型道路！從大樓 B1 乘搭 <strong>P2 地下貫山專列（APM）</strong> 直入塔底防爆廳（<strong>P3</strong>），搭塔內雙高速電梯直上 <strong>110m 高空登機臂（CAA）</strong> 步入 Starship 客艙。
+            </p>
+          </div>
+        </div>
+
+        <!-- Step-by-step timeline -->
+        <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl p-4">
+          <div class="font-bold text-white mb-3 text-sm">⏱️ 乘客完整登機時間軸與動線（T-90 分鐘至發射）</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <div class="bg-slate-800/80 rounded-lg p-2.5 border-t-2 border-sky-400">
+              <div class="font-mono-num text-[10px] text-sky-300 font-bold">STEP 1｜T-90m</div>
+              <div class="font-bold text-white mt-0.5">海空抵島</div>
+              <div class="text-[11px] text-slate-300 mt-1">高速船抵 D2 或 eVTOL 抵 D3，經有蓋全封閉廊道進 P1 L1 到達大堂。</div>
+            </div>
+            <div class="bg-slate-800/80 rounded-lg p-2.5 border-t-2 border-emerald-400">
+              <div class="font-mono-num text-[10px] text-emerald-300 font-bold">STEP 2｜T-75m</div>
+              <div class="font-bold text-white mt-0.5">登機・CIQ・體檢</div>
+              <div class="text-[11px] text-slate-300 mt-1">辦理託運、出入境海關、快速太空醫學檢核（血壓/心率）及領取輕量抗 G 壓力服。</div>
+            </div>
+            <div class="bg-slate-800/80 rounded-lg p-2.5 border-t-2 border-teal-400">
+              <div class="font-mono-num text-[10px] text-teal-300 font-bold">STEP 3｜T-60m</div>
+              <div class="font-bold text-white mt-0.5">安檢與星空候機</div>
+              <div class="text-[11px] text-slate-300 mt-1">L2 機場級安檢後進入抗爆景觀候機廳休息、觀看 3G 過載安全簡報及換裝。</div>
+            </div>
+            <div class="bg-slate-800/80 rounded-lg p-2.5 border-t-2 border-green-400">
+              <div class="font-mono-num text-[10px] text-green-300 font-bold">STEP 4｜T-45m</div>
+              <div class="font-bold text-white mt-0.5">地下穿山專列</div>
+              <div class="text-[11px] text-slate-300 mt-1">落 B1 閘口乘搭 P2 獨立正壓 APM 專列（與 B1 油管隔 200m 花崗岩），3 分鐘抵塔底。</div>
+            </div>
+            <div class="bg-slate-800/80 rounded-lg p-2.5 border-t-2 border-amber-400">
+              <div class="font-mono-num text-[10px] text-amber-300 font-bold">STEP 5｜T-35m</div>
+              <div class="font-bold text-white mt-0.5">110m 高空登機臂</div>
+              <div class="text-[11px] text-slate-300 mt-1">經 P3 地下防爆廳乘塔內高速電梯上 110m 白室，行經全封閉登機橋（CAA）入 Starship。</div>
+            </div>
+            <div class="bg-slate-800/80 rounded-lg p-2.5 border-t-2 border-orange-500">
+              <div class="font-mono-num text-[10px] text-orange-300 font-bold">STEP 6｜T-10m</div>
+              <div class="font-bold text-white mt-0.5">退臂・最終加注</div>
+              <div class="text-[11px] text-slate-300 mt-1">艙門鎖定、登機臂自動收合，完成最終推進劑過冷補滿，T-0 準時點火升空。</div>
+            </div>
+          </div>
+          <div class="mt-3 text-[11px] text-emerald-200/90 bg-emerald-950/50 border border-emerald-500/30 rounded-lg px-3 py-2">
+            <strong>🛬 返航下機流程：</strong>Starship 返航由筷子塔夾住並完成箭體洩壓安全確認（約 15–20 分鐘）後，110m 登機臂重新對接，乘客按相反方向乘電梯落 P3 → 搭 P2 地下專列返 P1 客運大樓辦理入境手續及海空離島；與地面準備進場夾走火箭的 <strong>Zone F 支架</strong> 完全立體隔離。
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Cradle Design & Segregated Logistics Loop -->
+      <div id="flow-content-cradle" class="hidden flex-1 overflow-y-auto p-5 space-y-4 text-xs text-slate-200">
+        <!-- SVG Engineering Schematic of the Self-Propelled Catch-Cradle -->
+        <div class="bg-slate-900/85 border border-amber-500/40 rounded-xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="font-bold text-amber-300 text-sm">🔩 電動自行式重型承載支架（SPMT Catch-Cradle）構造與夾持原理</div>
+            <span class="font-mono-num text-[11px] text-slate-300 bg-slate-800 px-2 py-0.5 rounded">直徑 Ø18m × 高 14m｜48 軸全輪轉向電動 SPMT｜最大載重 600 t</span>
+          </div>
+          <svg class="w-full h-[185px] bg-[#070b16] rounded-lg border border-slate-700/70" viewBox="0 0 920 185" preserveAspectRatio="xMidYMid meet">
+            <!-- Left: Loaded Cradle Elevation -->
+            <text x="150" y="18" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">① 載箭夾持狀態（Loaded Mode｜3–5 km/h）</text>
+            <!-- Starship Aft Section -->
+            <rect x="118" y="28" width="64" height="72" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="150" y="64" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">Starship / Booster</text>
+            <text x="150" y="77" fill="#334155" font-size="9" text-anchor="middle">Ø9m 尾裙承力環</text>
+            <!-- Stabilizer Arms -->
+            <line x1="94" y1="112" x2="118" y2="62" stroke="#f59e0b" stroke-width="4"/>
+            <line x1="206" y1="112" x2="182" y2="62" stroke="#f59e0b" stroke-width="4"/>
+            <!-- Hydraulic Clamp Jaws -->
+            <rect x="108" y="96" width="16" height="14" rx="2" fill="#ef4444"/>
+            <rect x="176" y="96" width="16" height="14" rx="2" fill="#ef4444"/>
+            <!-- Main Octagonal Steel Cradle Frame -->
+            <polygon points="82,110 218,110 228,136 72,136" fill="#475569" stroke="#fbbf24" stroke-width="2"/>
+            <text x="150" y="127" fill="#fef08a" font-size="9.5" font-weight="700" text-anchor="middle">八角承重環＋6組液壓夾鉗＋20鎖定銷</text>
+            <!-- SPMT Electric Bogies & Wheels -->
+            <rect x="78" y="136" width="144" height="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <g fill="#0f172a" stroke="#94a3b8" stroke-width="1.5">
+              <circle cx="92" cy="156" r="7"/><circle cx="115" cy="156" r="7"/><circle cx="138" cy="156" r="7"/>
+              <circle cx="162" cy="156" r="7"/><circle cx="185" cy="156" r="7"/><circle cx="208" cy="156" r="7"/>
+            </g>
+            <line x1="40" y1="164" x2="260" y2="164" stroke="#64748b" stroke-width="2"/>
+            <text x="150" y="178" fill="#94a3b8" font-size="9.5" text-anchor="middle">48 軸電動液壓自動調平底盤（適應 &lt;2.5% 坡度）</text>
+
+            <!-- Divider -->
+            <line x1="305" y1="15" x2="305" y2="175" stroke="#334155" stroke-dasharray="4,4"/>
+
+            <!-- Middle: Empty Cradle Folded Return Mode -->
+            <text x="455" y="18" fill="#22d3ee" font-size="11" font-weight="700" text-anchor="middle">② 空支架回程狀態（Empty Mode｜12–15 km/h）</text>
+            <!-- Folded Arms -->
+            <rect x="385" y="102" width="140" height="8" rx="2" fill="#06b6d4"/>
+            <polygon points="388,110 522,110 532,136 378,136" fill="#334155" stroke="#22d3ee" stroke-width="2"/>
+            <text x="455" y="127" fill="#cffafe" font-size="9.5" font-weight="700" text-anchor="middle">防風臂折疊・內置管路快接頭待檢</text>
+            <rect x="384" y="136" width="142" height="14" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+            <g fill="#0f172a" stroke="#67e8f9" stroke-width="1.5">
+              <circle cx="398" cy="156" r="7"/><circle cx="421" cy="156" r="7"/><circle cx="444" cy="156" r="7"/>
+              <circle cx="466" cy="156" r="7"/><circle cx="489" cy="156" r="7"/><circle cx="512" cy="156" r="7"/>
+            </g>
+            <line x1="345" y1="164" x2="565" y2="164" stroke="#64748b" stroke-width="2"/>
+            <text x="455" y="178" fill="#67e8f9" font-size="9.5" text-anchor="middle">靠山內側 14m 專用道高速單向返回 F1/F2</text>
+
+            <!-- Divider -->
+            <line x1="600" y1="15" x2="600" y2="175" stroke="#334155" stroke-dasharray="4,4"/>
+
+            <!-- Right: Segregated Loop Diagram -->
+            <text x="760" y="18" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">③ 單向閉環分流（零對頭撞車・零碰乘客）</text>
+            <!-- Inner Empty Loop (North/Inland) -->
+            <path d="M 860 66 C 860 40, 650 40, 650 68" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="6,3"/>
+            <polygon points="650,74 645,64 655,64" fill="#22d3ee"/>
+            <text x="755" y="42" fill="#67e8f9" font-size="9.5" font-weight="700" text-anchor="middle">← 空支架靠山內環（F1 檢修/充電 → F2 吹掃）</text>
+            <!-- Nodes -->
+            <rect x="615" y="74" width="76" height="32" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="653" y="88" fill="#fde68a" font-size="9" font-weight="700" text-anchor="middle">F1/F2/A3</text>
+            <text x="653" y="100" fill="#cbd5e1" font-size="8.5" text-anchor="middle">整備・預冷</text>
+
+            <rect x="822" y="74" width="76" height="32" rx="5" fill="#1e293b" stroke="#f97316" stroke-width="1.5"/>
+            <text x="860" y="88" fill="#fdba74" font-size="9" font-weight="700" text-anchor="middle">Pad A / B</text>
+            <text x="860" y="100" fill="#cbd5e1" font-size="8.5" text-anchor="middle">捕獲・主加注</text>
+
+            <!-- Outer Loaded Track (South/Seaward) -->
+            <path d="M 650 108 C 650 138, 860 138, 860 112" fill="none" stroke="#f59e0b" stroke-width="4"/>
+            <polygon points="860,106 855,116 865,116" fill="#f59e0b"/>
+            <text x="755" y="146" fill="#fcd34d" font-size="9.5" font-weight="700" text-anchor="middle">重載支架臨海外環（24m闊・淨空&gt;130m）→</text>
+
+            <!-- Underground Passenger Line -->
+            <line x1="615" y1="166" x2="898" y2="166" stroke="#34d399" stroke-width="3" stroke-dasharray="4,2"/>
+            <text x="755" y="178" fill="#6ee7b7" font-size="9" font-weight="700" text-anchor="middle">地下 -25m：P2 乘客專列隧道（與地面支架 100% 立體隔離）</text>
+          </svg>
+        </div>
+
+        <!-- 5-Stage Logistics Cycle -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div class="bg-slate-900/80 border border-orange-500/40 rounded-xl p-3">
+            <div class="text-orange-300 font-bold font-mono-num text-[10px]">PHASE 1｜空中捕獲交接</div>
+            <div class="font-bold text-white mt-0.5">筷子臂落架夾鎖</div>
+            <p class="text-[11px] text-slate-300 mt-1">助推器或飛船返航被筷子臂夾住後，待機於塔側緩衝灣的<strong>空支架</strong>秒速駛入塔底，6 組液壓鉗與 20 組鎖定銷自動咬合箭體尾裙，3 分鐘內完成交接騰空發射台。</p>
+          </div>
+          <div class="bg-slate-900/80 border border-amber-500/40 rounded-xl p-3">
+            <div class="text-amber-300 font-bold font-mono-num text-[10px]">PHASE 2｜重載外環轉運</div>
+            <div class="font-bold text-white mt-0.5">A3 檢修與隔熱掃描</div>
+            <p class="text-[11px] text-slate-300 mt-1">支架載著 50–71m 箭體沿<strong>24m 闊臨海重載外環</strong>（無架空障礙）以 4 km/h 駛往 <strong>A3 整備區</strong>，進行隔熱瓦掃描與猛禽引擎快換（需大修則直駛 D1 碼頭上駁船）。</p>
+          </div>
+          <div class="bg-slate-900/80 border border-sky-500/40 rounded-xl p-3">
+            <div class="text-sky-300 font-bold font-mono-num text-[10px]">PHASE 3｜預冷與入油準備</div>
+            <div class="font-bold text-white mt-0.5">F2 站低溫測漏吹掃</div>
+            <p class="text-[11px] text-slate-300 mt-1">支架駛入緊貼 A4 過冷站的 <strong>F2 預冷／入油準備站</strong>，接駁低溫臍帶完成氣密檢漏、管路吹掃與低溫閥門預檢（避免地面拖行 5,000 噸滿油火箭的物理風險）。</p>
+          </div>
+          <div class="bg-slate-900/80 border border-orange-400/40 rounded-xl p-3">
+            <div class="text-orange-200 font-bold font-mono-num text-[10px]">PHASE 4｜回台疊合加注</div>
+            <div class="font-bold text-white mt-0.5">送返發射台入滿油</div>
+            <p class="text-[11px] text-slate-300 mt-1">準備完畢後沿重載外環駛往目標發射台（Pad A/B），筷子臂重新夾起箭體放上 OLM 發射架進行雙級疊合與高速主推進劑加注，支架同步解鎖。</p>
+          </div>
+          <div class="bg-slate-900/80 border border-cyan-500/40 rounded-xl p-3">
+            <div class="text-cyan-300 font-bold font-mono-num text-[10px]">PHASE 5｜空支架內環回程</div>
+            <div class="font-bold text-white mt-0.5">快速周轉不塞車</div>
+            <p class="text-[11px] text-slate-300 mt-1">卸下火箭的<strong>空支架</strong>折疊防風臂，立即切入北側<strong>靠山 14m 空支架專用內環</strong>，以 15 km/h 返回 <strong>F1 停放庫</strong> 快充檢修，再分派回塔側緩衝灣迎接下一班返航火箭。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN AREA SCHEDULE MODAL ==================== -->
+  <div id="table-modal" class="hidden fixed inset-0 z-50 bg-slate-950/82 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel rounded-2xl w-full max-w-5xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-sky-500/40">
+      <div class="px-5 py-3.5 border-b border-slate-700/70 bg-slate-900/85 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">📋 香港蒲台島 Starship 發射場 v3.0：完整 23 項設施尺寸與面積總表（WGS84 1:1）</h2>
+          <p class="text-[11px] text-slate-400">包含原有 v2.0 全部 17 項設施 ＋ 新增 Zone P 客運大樓系統（3 項）與 Zone F 支架物流系統（3 項）。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyScheduleCSV()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition">📋 複製 CSV</button>
+          <button onclick="downloadScheduleCSV()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">⬇️ 下載 CSV</button>
+          <button onclick="closeTableModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white">✕ 關閉</button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-auto p-4">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="sticky top-0 bg-slate-900 text-slate-300 border-b border-slate-700">
+            <tr>
+              <th class="py-2.5 px-3 font-semibold">編號 / 分區</th>
+              <th class="py-2.5 px-3 font-semibold">設施名稱</th>
+              <th class="py-2.5 px-3 font-semibold">用地性質</th>
+              <th class="py-2.5 px-3 font-semibold">主要工程尺寸與高度</th>
+              <th class="py-2.5 px-3 font-semibold text-right">精確面積 (m²)</th>
+              <th class="py-2.5 px-3 font-semibold text-right">公頃 (ha)</th>
+            </tr>
+          </thead>
+          <tbody id="modal-table-body" class="divide-y divide-slate-800 text-slate-200"></tbody>
+          <tfoot id="modal-table-foot" class="bg-slate-900/90 border-t-2 border-sky-500/50 font-bold text-white"></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT WGS84 TO-SCALE GEODESIC MATH UTILITIES (Po Toi Lat ~22.165°N)
+    // =========================================================================
+    const M_PER_DEG_LAT = 110742;
+    function mPerDegLon(lat) {
+      return 111320 * Math.cos(lat * Math.PI / 180);
+    }
+
+    /** Offset a WGS84 point by exact meters (eastM, northM) */
+    function offsetPt(lon, lat, eastM, northM) {
+      return [lon + eastM / mPerDegLon(lat), lat + northM / M_PER_DEG_LAT];
+    }
+
+    /** Generate exact WGS84 rotated rectangle ring centered at (lon, lat) */
+    function makeRect(lon, lat, widthM, lengthM, bearingDeg = 0) {
+      const rad = bearingDeg * Math.PI / 180;
+      const cosA = Math.cos(rad);
+      const sinA = Math.sin(rad);
+      const hw = widthM / 2;
+      const hl = lengthM / 2;
+      const corners = [
+        [-hw, -hl], [hw, -hl], [hw, hl], [-hw, hl], [-hw, -hl]
+      ];
+      const mLon = mPerDegLon(lat);
+      return corners.map(([x, y]) => {
+        const rx = x * cosA + y * sinA;
+        const ry = -x * sinA + y * cosA;
+        return [lon + rx / mLon, lat + ry / M_PER_DEG_LAT];
+      });
+    }
+
+    /** Generate exact WGS84 circle / regular polygon ring with radiusM */
+    function makeCircle(lon, lat, radiusM, steps = 40) {
+      const ring = [];
+      const mLon = mPerDegLon(lat);
+      for (let i = 0; i <= steps; i++) {
+        const theta = (i / steps) * 2 * Math.PI;
+        ring.push([
+          lon + (radiusM * Math.cos(theta)) / mLon,
+          lat + (radiusM * Math.sin(theta)) / M_PER_DEG_LAT
+        ]);
+      }
+      return ring;
+    }
+
+    /** Generate rectangular corridor polygon linking two WGS84 points */
+    function makeCorridor(p1, p2, widthM) {
+      const midLat = (p1[1] + p2[1]) / 2;
+      const mLon = mPerDegLon(midLat);
+      const dx = (p2[0] - p1[0]) * mLon;
+      const dy = (p2[1] - p1[1]) * M_PER_DEG_LAT;
+      const len = Math.hypot(dx, dy);
+      if (len < 0.01) return makeRect(p1[0], p1[1], widthM, widthM, 0);
+      const nx = -dy / len * (widthM / 2);
+      const ny =  dx / len * (widthM / 2);
+      return [
+        [p1[0] + nx / mLon, p1[1] + ny / M_PER_DEG_LAT],
+        [p2[0] + nx / mLon, p2[1] + ny / M_PER_DEG_LAT],
+        [p2[0] - nx / mLon, p2[1] - ny / M_PER_DEG_LAT],
+        [p1[0] - nx / mLon, p1[1] - ny / M_PER_DEG_LAT],
+        [p1[0] + nx / mLon, p1[1] + ny / M_PER_DEG_LAT]
+      ];
+    }
+
+    /** Generate local rotated offset point */
+    function localRotOffset(center, lx, ly, bearingDeg) {
+      const rad = bearingDeg * Math.PI / 180;
+      const rx = lx * Math.cos(rad) + ly * Math.sin(rad);
+      const ry = -lx * Math.sin(rad) + ly * Math.cos(rad);
+      return offsetPt(center[0], center[1], rx, ry);
+    }
+
+    /** Local planar-projected geodesic area in m² (Shoelace Formula) */
+    function calcAreaM2(ring) {
+      if (!ring || ring.length < 4) return 0;
+      const refLat = ring[0][1];
+      const refLon = ring[0][0];
+      const mLon = mPerDegLon(refLat);
+      let area = 0;
+      for (let i = 0; i < ring.length - 1; i++) {
+        const x1 = (ring[i][0] - refLon) * mLon;
+        const y1 = (ring[i][1] - refLat) * M_PER_DEG_LAT;
+        const x2 = (ring[i + 1][0] - refLon) * mLon;
+        const y2 = (ring[i + 1][1] - refLat) * M_PER_DEG_LAT;
+        area += (x1 * y2 - x2 * y1);
+      }
+      return Math.abs(area) / 2;
+    }
+
+    /** Exact Haversine geodesic distance in meters */
+    function haversineDistanceM(p1, p2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(p2[1] - p1[1]);
+      const dLon = toRad(p2[0] - p1[0]);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(p1[1])) * Math.cos(toRad(p2[1])) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    /** Calculate total polyline length in meters */
+    function polylineLengthM(coords) {
+      let total = 0;
+      for (let i = 0; i < coords.length - 1; i++) {
+        total += haversineDistanceM(coords[i], coords[i + 1]);
+      }
+      return total;
+    }
+
+    /** Interpolate a point along a polyline at normalized progress t in [0, 1] */
+    function samplePolyline(coords, t) {
+      if (coords.length < 2) return coords[0];
+      const segLens = [];
+      let total = 0;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const d = haversineDistanceM(coords[i], coords[i + 1]);
+        segLens.push(d);
+        total += d;
+      }
+      let target = ((t % 1) + 1) % 1 * total;
+      for (let i = 0; i < segLens.length; i++) {
+        if (target <= segLens[i] || i === segLens.length - 1) {
+          const frac = segLens[i] > 0 ? target / segLens[i] : 0;
+          return [
+            coords[i][0] + (coords[i + 1][0] - coords[i][0]) * frac,
+            coords[i][1] + (coords[i + 1][1] - coords[i][1]) * frac
+          ];
+        }
+        target -= segLens[i];
+      }
+      return coords[coords.length - 1];
+    }
+
+    /** Toast notification helper (replaces alert) */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    // =========================================================================
+    // 2. COMPLETE v3.0 ENGINEERING MODEL (23 FACILITIES ACROSS 7 ZONES)
+    // =========================================================================
+    const FACILITIES = [];
+    const EXTRUSION_FEATURES = [];
+    const OUTLINE_FEATURES = [];
+    const FLAT_POLY_FEATURES = [];
+
+    // Key Flow Polylines (Shared by Map Layers & Live Flow Animation)
+    const FLOW_PATHS = {
+      paxFerryToTerm: [
+        [114.2584, 22.1728], [114.2586, 22.1719], [114.2590, 22.1709]
+      ],
+      paxHeliToTerm: [
+        [114.2606, 22.1702], [114.2598, 22.1705], [114.2590, 22.1709]
+      ],
+      paxApmToPadA: [
+        [114.2590, 22.1709], [114.2618, 22.1686], [114.2650, 22.1658],
+        [114.2688, 22.1628], [114.2716, 22.1611]
+      ],
+      paxApmToPadB: [
+        [114.2590, 22.1709], [114.2618, 22.1686], [114.2650, 22.1658],
+        [114.2688, 22.1628], [114.2724, 22.1626], [114.2750, 22.1636]
+      ],
+      // Outer Seaward Loaded Cradle Loop (One-Way: Pad Catch -> A3 Turnaround -> F2 Pre-Fuel -> Pad OLM)
+      cradleLoadedMain: [
+        [114.2722, 22.1605], [114.2707, 22.1605], [114.2693, 22.1618],
+        [114.2706, 22.1627], [114.2722, 22.1618], [114.2722, 22.1605]
+      ],
+      cradleLoadedPadB: [
+        [114.2706, 22.1627], [114.2734, 22.1624], [114.2756, 22.1630],
+        [114.2742, 22.1614], [114.2707, 22.1605]
+      ],
+      // Inner Inland Empty Cradle Fast Return Loop (One-Way: Pad Release -> North Foothill -> F1 Depot -> Staging Bays)
+      cradleEmptyReturn: [
+        [114.2752, 22.1638], [114.2731, 22.1636], [114.2704, 22.1636],
+        [114.2676, 22.1632], [114.2672, 22.1619], [114.2692, 22.1606],
+        [114.2709, 22.1601], [114.2743, 22.1626]
+      ],
+      // Pad A Empty Exit joining the Inner Return Loop
+      cradleEmptyPadAExit: [
+        [114.2720, 22.1614], [114.2717, 22.1628], [114.2704, 22.1636]
+      ]
+    };
+
+    function addExtrusion(ring, height, base, color, opacity, group, facId) {
+      EXTRUSION_FEATURES.push({
+        type: 'Feature',
+        properties: { height, base, color, opacity, group, facId },
+        geometry: { type: 'Polygon', coordinates: [ring] }
+      });
+    }
+
+    function addOutline(ring, color, group, facId, width = 2.0) {
+      OUTLINE_FEATURES.push({
+        type: 'Feature',
+        properties: { color, group, facId, width },
+        geometry: { type: 'Polygon', coordinates: [ring] }
+      });
+    }
+
+    function addFlatPoly(ring, color, opacity, lineColor, group, facId) {
+      FLAT_POLY_FEATURES.push({
+        type: 'Feature',
+        properties: { color, opacity, lineColor, group, facId },
+        geometry: { type: 'Polygon', coordinates: [ring] }
+      });
+    }
+
+    /** Helper to draw a 1:1 3D Octagonal Electric SPMT Catch-Cradle (Loaded or Empty) */
+    function draw3DCradle(center, loaded, group, facId) {
+      // Base 48-axle SPMT bogie chassis (Ø18m octagon, base 3m -> 8m)
+      addExtrusion(makeCircle(center[0], center[1], 9, 8), 8, 3, '#1e293b', 0.96, group, facId);
+      // Main structural steel ring & hydraulic clamping collar (h=8m -> 14m)
+      const collarColor = loaded ? '#f59e0b' : '#22d3ee';
+      addExtrusion(makeCircle(center[0], center[1], 8.2, 8), 14, 8, collarColor, 0.97, group, facId);
+      if (loaded) {
+        // 50m Starship Upper Stage securely clamped on cradle (h=14m -> 64m)
+        addExtrusion(makeCircle(center[0], center[1], 4.5, 20), 64, 14, '#f8fafc', 0.99, group, facId);
+        // 4 Anti-tipping clamp arms (visual ribs)
+        addExtrusion(makeRect(center[0], center[1], 14, 2.2, 0), 26, 14, '#ef4444', 0.95, group, facId);
+        addExtrusion(makeRect(center[0], center[1], 2.2, 14, 0), 26, 14, '#ef4444', 0.95, group, facId);
+      }
+    }
+
+    /** Helper to build a complete 1:1 Orbital Launch & Catch Pad + High-Altitude Boarding Arm */
+    function buildLaunchPad(id, name, center, bearingDeg, extraDesc) {
+      // 1. Reinforced Concrete Launch Deck (140m x 140m, h=12m)
+      const deckRing = makeRect(center[0], center[1], 140, 140, bearingDeg);
+      addExtrusion(deckRing, 12, 0, '#475569', 0.94, 'zoneA', id);
+      addOutline(deckRing, '#fb923c', 'zoneA', id, 2.2);
+
+      // 2. Seaward Flame Trench & Refractory Deflector (36m x 95m oriented SE 135°)
+      const trenchPt = localRotOffset(center, 0, -68, 135);
+      const trenchRing = makeRect(trenchPt[0], trenchPt[1], 36, 95, 135);
+      addExtrusion(trenchRing, 6, 0, '#1e293b', 0.96, 'zoneA', id);
+      addOutline(trenchRing, '#f97316', 'zoneA', id, 1.8);
+      const deflPt = localRotOffset(center, 0, -25, 135);
+      addExtrusion(makeRect(deflPt[0], deflPt[1], 24, 30, 135), 9, 0, '#ea580c', 0.85, 'zoneA', id);
+
+      // 3. Orbital Launch Mount (OLM) Ring (Ø22m, h=22m)
+      const olmPt = localRotOffset(center, 6, -6, bearingDeg);
+      addExtrusion(makeCircle(olmPt[0], olmPt[1], 11, 28), 22, 12, '#334155', 0.96, 'zoneA', id);
+
+      // 4. Mechazilla Catch & Launch Tower (18m x 18m x 146m tall)
+      const towerPt = localRotOffset(center, -20, 14, bearingDeg);
+      addExtrusion(makeRect(towerPt[0], towerPt[1], 18, 18, bearingDeg), 146, 12, '#f97316', 0.97, 'zoneA', id);
+      // Mechazilla Chopstick Arms (h=102m..110m)
+      const arm1Pt = localRotOffset(center, -7, 1, bearingDeg);
+      const arm2Pt = localRotOffset(center, -3, 7, bearingDeg);
+      addExtrusion(makeRect(arm1Pt[0], arm1Pt[1], 26, 4, bearingDeg + 42), 104, 96, '#fdba74', 0.98, 'zoneA', id);
+      addExtrusion(makeRect(arm2Pt[0], arm2Pt[1], 26, 4, bearingDeg + 42), 104, 96, '#fdba74', 0.98, 'zoneA', id);
+
+      // 5. NEW v3.0: 110m High-Altitude Enclosed Passenger Access Arm (CAA) + White Room (belongs to zoneP!)
+      const caaPt = localRotOffset(center, -7, 4, bearingDeg);
+      addExtrusion(makeRect(caaPt[0], caaPt[1], 32, 6, bearingDeg + 38), 118, 111, '#10b981', 0.98, 'zoneP', 'P3');
+      // High-speed armored passenger elevator shaft attached to NW face of Mechazilla Tower
+      const elevPt = localRotOffset(center, -29, 20, bearingDeg);
+      addExtrusion(makeRect(elevPt[0], elevPt[1], 8, 10, bearingDeg), 124, 12, '#059669', 0.96, 'zoneP', 'P3');
+
+      // 6. Full Stack Starship (Ø9m: 71m Booster + 50m Ship = 121m total on OLM)
+      addExtrusion(makeCircle(olmPt[0], olmPt[1], 4.5, 24), 93, 22, '#cbd5e1', 0.99, 'zoneA', id);
+      addExtrusion(makeCircle(olmPt[0], olmPt[1], 4.5, 24), 143, 93, '#f8fafc', 0.99, 'zoneA', id);
+
+      // 7. Water Deluge High-Pressure Header & N2 Pressurization Spheres (45m x 36m)
+      const delPt = localRotOffset(center, -56, -42, bearingDeg);
+      const delRing = makeRect(delPt[0], delPt[1], 45, 36, bearingDeg);
+      addExtrusion(delRing, 6, 0, '#0369a1', 0.92, 'zoneA', id);
+      [-12, 0, 12].forEach(dx => {
+        const sp = localRotOffset(delPt, dx, 0, bearingDeg);
+        addExtrusion(makeCircle(sp[0], sp[1], 5.5, 18), 18, 6, '#38bdf8', 0.96, 'zoneA', id);
+      });
+
+      const totalArea = calcAreaM2(deckRing) + calcAreaM2(delRing) + calcAreaM2(trenchRing) * 0.55;
+      FACILITIES.push({
+        id, zone: 'Zone A', category: 'surface', color: '#f97316',
+        name,
+        dims: '140×140m 平台｜146m 筷子塔｜110m 登機臂｜36×95m 導流槽',
+        areaM2: totalArea,
+        center,
+        camera: { center, zoom: 16.6, pitch: 62, bearing: -35 },
+        desc: extraDesc
+      });
+    }
+
+    function buildSpaceportModel() {
+      // =======================================================================
+      // ZONE A: SE LAUNCH, CATCH, TURNAROUND & SUBCOOLING COMPLEX (v2.0 Preserved)
+      // =======================================================================
+      const padACenter = [114.2722, 22.1605];
+      const padBCenter = [114.2756, 22.1630];
+      const padDist = Math.round(haversineDistanceM(padACenter, padBCenter));
+
+      buildLaunchPad(
+        'A1', 'A1. 發射及回收塔 A（連導流槽、噴水降噪與登機臂）', padACenter, 35,
+        '設於東咀頂東南外岩岸，正東南 135° 無障礙面海。配備 146m 高「筷子」發射回收塔、36×95m 排焰導流槽、噴水降噪系統，並於塔身整合 110m 全封閉恆溫乘客登機臂（CAA）與塔底支架捕獲交接工位。'
+      );
+
+      buildLaunchPad(
+        'A2', 'A2. 發射及回收塔 B（連導流槽、噴水降噪與登機臂）', padBCenter, 35,
+        `距 Pad A 約 ${padDist} m，採雙塔交替輪班加注模式（發射 A 塔時 B 塔維持空油，免除 2.5 km 滿油隔離帶），確保「一日三班」充裕整備、客運登機及慢速加注窗口。`
+      );
+
+      // A3: Booster & Ship Catch Turnaround & Vertical Inspection Zone [114.2693, 22.1618]
+      const a3Center = [114.2693, 22.1618];
+      const a3Ring = makeRect(a3Center[0], a3Center[1], 170, 110, 22);
+      addExtrusion(a3Ring, 5, 0, '#475569', 0.90, 'zoneA', 'A3');
+      addOutline(a3Ring, '#fb923c', 'zoneA', 'A3', 2.0);
+      const gantryPt = localRotOffset(a3Center, -40, 12, 22);
+      addExtrusion(makeRect(gantryPt[0], gantryPt[1], 34, 28, 22), 52, 5, '#64748b', 0.95, 'zoneA', 'A3');
+      const st1 = localRotOffset(a3Center, 22, 10, 22);
+      const st2 = localRotOffset(a3Center, 58, 10, 22);
+      addExtrusion(makeCircle(st1[0], st1[1], 12, 24), 10, 5, '#f59e0b', 0.92, 'zoneA', 'A3');
+      addExtrusion(makeCircle(st2[0], st2[1], 12, 24), 10, 5, '#f59e0b', 0.92, 'zoneA', 'A3');
+      addExtrusion(makeCircle(st1[0], st1[1], 4.5, 22), 60, 10, '#e2e8f0', 0.97, 'zoneA', 'A3');
+
+      FACILITIES.push({
+        id: 'A3', zone: 'Zone A', category: 'surface', color: '#fb923c',
+        name: 'A3. 助推器與飛船回收整備及快速檢測區',
+        dims: '170×110m｜52m 檢修龍門架｜雙垂直檢測座',
+        areaM2: calcAreaM2(a3Ring),
+        center: a3Center,
+        camera: { center: a3Center, zoom: 16.5, pitch: 58, bearing: -25 },
+        desc: '承接經重載支架由雙塔轉運過來的助推器與飛船，執行隔熱瓦掃描、猛禽引擎快換及結構檢測；需大修箭體由此直出 D1 大氹碼頭上駁船，無需干擾 F2 預冷站。'
+      });
+
+      // A4: Ready Tanks, Subcooling & BOG Reliquefaction + Flare Stack [114.2712, 22.1643]
+      const a4Center = [114.2712, 22.1643];
+      const a4Ring = makeRect(a4Center[0], a4Center[1], 210, 125, 35);
+      addExtrusion(a4Ring, 4, 0, '#334155', 0.92, 'zoneA', 'A4');
+      addOutline(a4Ring, '#38bdf8', 'zoneA', 'A4', 2.0);
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 4; c++) {
+          const tPt = localRotOffset(a4Center, -72 + c * 32, -22 + r * 44, 35);
+          addExtrusion(makeCircle(tPt[0], tPt[1], 8, 20), 26, 4, r === 0 ? '#f0f9ff' : '#38bdf8', 0.96, 'zoneA', 'A4');
+        }
+      }
+      const subPt = localRotOffset(a4Center, 66, 12, 35);
+      addExtrusion(makeRect(subPt[0], subPt[1], 54, 38, 35), 18, 4, '#0284c7', 0.95, 'zoneA', 'A4');
+      const ln1 = localRotOffset(a4Center, 54, -30, 35);
+      const ln2 = localRotOffset(a4Center, 76, -30, 35);
+      addExtrusion(makeCircle(ln1[0], ln1[1], 6, 18), 18, 4, '#93c5fd', 0.96, 'zoneA', 'A4');
+      addExtrusion(makeCircle(ln2[0], ln2[1], 6, 18), 18, 4, '#93c5fd', 0.96, 'zoneA', 'A4');
+      const flarePt = [114.2736, 22.1656];
+      const flareBaseRing = makeCircle(flarePt[0], flarePt[1], 14, 20);
+      addExtrusion(flareBaseRing, 4, 0, '#475569', 0.9, 'zoneA', 'A4');
+      addExtrusion(makeCircle(flarePt[0], flarePt[1], 2.5, 16), 62, 4, '#ef4444', 0.98, 'zoneA', 'A4');
+
+      FACILITIES.push({
+        id: 'A4', zone: 'Zone A', category: 'surface', color: '#38bdf8',
+        name: 'A4. 日用緩衝罐、過冷站、BOG 回收及火炬塔',
+        dims: '210×125m｜8×Ø16m 罐｜過冷/再液化站｜62m 火炬塔',
+        areaM2: calcAreaM2(a4Ring) + calcAreaM2(flareBaseRing),
+        center: a4Center,
+        camera: { center: a4Center, zoom: 16.5, pitch: 58, bearing: -25 },
+        desc: '藏於山脊肩部後方，承接貫山隧道來料，負責液氮過冷、BOG 蒸發氣再液化及主泵送，並透過短距低溫管直供南側 F2 支架預冷／入油準備站與雙發射塔。'
+      });
+
+      // =======================================================================
+      // ZONE B: UNDERGROUND GRANITE TUNNELS, CAVERN LCC & FIRE BASE (v2.0 Preserved)
+      // =======================================================================
+      const b1Start = [114.2632, 22.1726];
+      const b2Center = [114.2670, 22.1668];
+      const b1End = [114.2712, 22.1643];
+      const b1Len = Math.round(haversineDistanceM(b1Start, b2Center) + haversineDistanceM(b2Center, b1End));
+      const b1Area = b1Len * 14;
+
+      FACILITIES.push({
+        id: 'B1', zone: 'Zone B', category: 'underground', color: '#a855f7',
+        name: 'B1. 貫山雙孔低溫管廊、電力及逃生隧道',
+        dims: `全長 ${b1Len.toLocaleString()}m × 14m（地下雙孔，零地面）`,
+        areaM2: b1Area,
+        center: [114.2654, 22.1695],
+        camera: { center: [114.267, 22.168], zoom: 15.2, pitch: 56, bearing: -35 },
+        desc: `直貫 242m 主峰山底，鋪設真空絕熱液氧／液甲烷輸送管、高壓電纜及員工正壓逃生通道；與西側 P2 乘客專列隧道相隔逾 200m 實心花崗岩，完全獨立隔離。`
+      });
+
+      const b2Ring = makeRect(b2Center[0], b2Center[1], 200, 120, 35);
+      addFlatPoly(b2Ring, '#a855f7', 0.25, '#d8b4fe', 'zoneB', 'B2');
+
+      FACILITIES.push({
+        id: 'B2', zone: 'Zone B', category: 'underground', color: '#c084fc',
+        name: 'B2. 花崗岩洞發射控制中心與噴水蓄水庫',
+        dims: '200×120m 地下岩洞｜40,000 m³ 高壓降噪水庫',
+        areaM2: calcAreaM2(b2Ring),
+        center: b2Center,
+        camera: { center: b2Center, zoom: 15.8, pitch: 55, bearing: -20 },
+        desc: '開鑿於花崗岩主峰核心，上覆逾 150m 岩石，容納發射控制中心（LCC）、支架物流自動調度中樞及 40,000 m³ 重力加壓噴水降噪水庫。'
+      });
+
+      const b3Center = [114.2642, 22.1638];
+      const b3Ring = makeRect(b3Center[0], b3Center[1], 85, 60, 20);
+      addExtrusion(b3Ring, 14, 0, '#be123c', 0.94, 'zoneB', 'B3');
+      addOutline(b3Ring, '#fda4af', 'zoneB', 'B3', 2.2);
+      const portalPt = localRotOffset(b3Center, 28, 18, 20);
+      addExtrusion(makeRect(portalPt[0], portalPt[1], 18, 16, 20), 10, 0, '#7e22ce', 0.96, 'zoneB', 'B3');
+
+      FACILITIES.push({
+        id: 'B3', zone: 'Zone B', category: 'surface', color: '#f43f5e',
+        name: 'B3. 火箭消防總站、急救掩體及逃生隧道口',
+        dims: '85×60m｜重型泡沫消防車庫｜抗爆隧道入口',
+        areaM2: calcAreaM2(b3Ring),
+        center: b3Center,
+        camera: { center: b3Center, zoom: 16.4, pitch: 58, bearing: -20 },
+        desc: '駐守重型泡沫化學消防車（ARFF）與抗爆醫療掩體，快速支援山前發射區及 F1/F2 支架物流區，背後直連貫山逃生隧道撤往西北安全碼頭。'
+      });
+
+      // =======================================================================
+      // ZONE C: NW SHELTERED ENERGY, ASU, LNG FSU & SUBMARINE CABLE (v2.0 Preserved)
+      // =======================================================================
+      const c1Center = [114.2624, 22.1732];
+      const c1Ring = makeRect(c1Center[0], c1Center[1], 260, 175, -15);
+      addExtrusion(c1Ring, 5, 0, '#334155', 0.92, 'zoneC', 'C1');
+      addOutline(c1Ring, '#38bdf8', 'zoneC', 'C1', 2.0);
+      for (let i = 0; i < 4; i++) {
+        const cbPt = localRotOffset(c1Center, -88 + i * 32, 34, -15);
+        addExtrusion(makeRect(cbPt[0], cbPt[1], 20, 24, -15), 46, 5, '#0ea5e9', 0.96, 'zoneC', 'C1');
+        const cmpPt = localRotOffset(c1Center, -88 + i * 32, -8, -15);
+        addExtrusion(makeRect(cmpPt[0], cmpPt[1], 24, 34, -15), 18, 5, '#94a3b8', 0.92, 'zoneC', 'C1');
+      }
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 3; c++) {
+          const sPt = localRotOffset(c1Center, 46 + c * 32, -26 + r * 40, -15);
+          addExtrusion(makeCircle(sPt[0], sPt[1], 12, 24), 28, 5, '#e0f2fe', 0.97, 'zoneC', 'C1');
+        }
+      }
+      const n1 = localRotOffset(c1Center, -80, -56, -15);
+      const n2 = localRotOffset(c1Center, -52, -56, -15);
+      addExtrusion(makeCircle(n1[0], n1[1], 8, 20), 22, 5, '#7dd3fc', 0.96, 'zoneC', 'C1');
+      addExtrusion(makeCircle(n2[0], n2[1], 8, 20), 22, 5, '#7dd3fc', 0.96, 'zoneC', 'C1');
+
+      FACILITIES.push({
+        id: 'C1', zone: 'Zone C', category: 'surface', color: '#0ea5e9',
+        name: 'C1. 空氣分離製氧廠 (ASU) 及主液氧球罐群',
+        dims: '260×175m｜4×46m 冷箱｜6×Ø24m 液氧球罐',
+        areaM2: calcAreaM2(c1Ring),
+        center: c1Center,
+        camera: { center: c1Center, zoom: 16.2, pitch: 60, bearing: 155 },
+        desc: '日產 14,000 噸液態氧（LOX）及過冷用液氮（LN2），就地製氧免除高損耗海運，並以山脊隔開西側 P1 客運大樓逾 430m。'
+      });
+
+      const c2Center = [114.2662, 22.1726];
+      const c2Ring = makeRect(c2Center[0], c2Center[1], 235, 155, -15);
+      addExtrusion(c2Ring, 5, 0, '#334155', 0.92, 'zoneC', 'C2');
+      addOutline(c2Ring, '#f59e0b', 'zoneC', 'C2', 2.0);
+      const thPt = localRotOffset(c2Center, -34, 14, -15);
+      addExtrusion(makeRect(thPt[0], thPt[1], 112, 66, -15), 24, 5, '#f59e0b', 0.94, 'zoneC', 'C2');
+      const stA = localRotOffset(c2Center, -68, -44, -15);
+      const stB = localRotOffset(c2Center, -36, -44, -15);
+      addExtrusion(makeCircle(stA[0], stA[1], 6, 18), 58, 5, '#cbd5e1', 0.97, 'zoneC', 'C2');
+      addExtrusion(makeCircle(stB[0], stB[1], 6, 18), 58, 5, '#cbd5e1', 0.97, 'zoneC', 'C2');
+      const purPt = localRotOffset(c2Center, 62, -10, -15);
+      addExtrusion(makeRect(purPt[0], purPt[1], 72, 58, -15), 22, 5, '#14b8a6', 0.94, 'zoneC', 'C2');
+
+      FACILITIES.push({
+        id: 'C2', zone: 'Zone C', category: 'surface', color: '#f59e0b',
+        name: 'C2. 450MW 燃氣電廠、冷能聯動與甲烷提純廠',
+        dims: '235×155m｜24m 渦輪廳｜58m 雙煙囪｜提純廠',
+        areaM2: calcAreaM2(c2Ring),
+        center: c2Center,
+        camera: { center: c2Center, zoom: 16.2, pitch: 60, bearing: 155 },
+        desc: '自給 450 MW 電力兼為 P1 客運大樓及 F1 電動支架快充網供電；將 LNG 氣化冷能導入 ASU 節省 15–20% 電耗，並提純日耗 4,000 噸火箭級甲烷。'
+      });
+
+      const c3Center = [114.2598, 22.1766];
+      const fsuRing = makeRect(c3Center[0], c3Center[1], 295, 46, -15);
+      addExtrusion(fsuRing, 18, 0, '#1e3a8a', 0.96, 'zoneC', 'C3');
+      addOutline(fsuRing, '#2dd4bf', 'zoneC', 'C3', 2.2);
+      for (let i = 0; i < 4; i++) {
+        const tPt = localRotOffset(c3Center, -90 + i * 58, 0, -15);
+        addExtrusion(makeCircle(tPt[0], tPt[1], 19, 28), 32, 14, '#f8fafc', 0.98, 'zoneC', 'C3');
+      }
+      const trestleEnd = localRotOffset(c1Center, -14, 70, -15);
+      const trestleRing = makeCorridor(c3Center, trestleEnd, 16);
+      addExtrusion(trestleRing, 8, 0, '#0d9488', 0.93, 'zoneC', 'C3');
+
+      FACILITIES.push({
+        id: 'C3', zone: 'Zone C', category: 'water', color: '#14b8a6',
+        name: 'C3. 海上浮式 LNG 儲罐船 (FSU・零填海)',
+        dims: '295×46m 船體｜4×Ø38m 球罐｜250m 低溫棧橋',
+        areaM2: calcAreaM2(fsuRing) + calcAreaM2(trestleRing),
+        center: c3Center,
+        camera: { center: c3Center, zoom: 15.9, pitch: 60, bearing: 145 },
+        desc: '長泊於螺洲門深水背風區（零填海），容量 180,000 m³，透過 250m 低溫棧橋輸往岸上提純與發電。'
+      });
+
+      const c4Center = [114.2695, 22.1734];
+      const c4Ring = makeRect(c4Center[0], c4Center[1], 115, 80, -12);
+      addExtrusion(c4Ring, 5, 0, '#334155', 0.92, 'zoneC', 'C4');
+      addOutline(c4Ring, '#facc15', 'zoneC', 'C4', 2.2);
+      const gisPt = localRotOffset(c4Center, -22, 6, -12);
+      addExtrusion(makeRect(gisPt[0], gisPt[1], 48, 36, -12), 16, 5, '#eab308', 0.94, 'zoneC', 'C4');
+      const roPt = localRotOffset(c4Center, 28, -4, -12);
+      addExtrusion(makeRect(roPt[0], roPt[1], 42, 34, -12), 14, 5, '#06b6d4', 0.94, 'zoneC', 'C4');
+
+      FACILITIES.push({
+        id: 'C4', zone: 'Zone C', category: 'surface', color: '#eab308',
+        name: 'C4. 海底電纜登陸站、變電站及海水化淡廠',
+        dims: '115×80m｜132/400kV GIS 變電｜RO 海淡及冷卻泵房',
+        areaM2: calcAreaM2(c4Ring),
+        center: c4Center,
+        camera: { center: c4Center, zoom: 16.4, pitch: 58, bearing: 160 },
+        desc: '接駁往返港島南雙迴路 132/400kV 海底高壓電纜與光纖，提供黑啟動與電網備援，並以海水化淡為降噪水庫補水。'
+      });
+
+      // =======================================================================
+      // ZONE D: MARINE HARBORS, BREAKWATERS & HELIPAD (v2.0 Preserved)
+      // =======================================================================
+      const d1Center = [114.2660, 22.1602];
+      const d1WharfRing = makeRect(d1Center[0], d1Center[1], 240, 125, 16);
+      const d1MainBwRing = makeRect(114.2664, 22.1582, 340, 24, 12);
+      const d1EastBwRing = makeRect(114.2688, 22.1591, 140, 20, 102);
+      const spmtToA3 = makeCorridor(localRotOffset(d1Center, 90, 15, 16), a3Center, 24);
+
+      addExtrusion(d1WharfRing, 6, 0, '#64748b', 0.92, 'zoneD', 'D1');
+      addExtrusion(d1MainBwRing, 11, 0, '#334155', 0.96, 'zoneD', 'D1');
+      addExtrusion(d1EastBwRing, 10, 0, '#334155', 0.96, 'zoneD', 'D1');
+      addExtrusion(spmtToA3, 3, 0, '#94a3b8', 0.88, 'zoneD', 'D1');
+      addOutline(d1WharfRing, '#cbd5e1', 'zoneD', 'D1', 2.0);
+      addOutline(d1MainBwRing, '#94a3b8', 'zoneD', 'D1', 1.8);
+
+      const basinRing = makeRect(114.2664, 22.1592, 260, 185, 14);
+      addFlatPoly(basinRing, '#0284c7', 0.28, '#38bdf8', 'zoneD', 'D1B');
+
+      FACILITIES.push({
+        id: 'D1', zone: 'Zone D', category: 'surface', color: '#94a3b8',
+        name: 'D1. 大氹重型滾裝碼頭、抗颱風防波堤及聯絡道',
+        dims: '240×125m 碼頭｜340m+140m 防波堤｜24m 大修支道',
+        areaM2: calcAreaM2(d1WharfRing) + calcAreaM2(d1MainBwRing) + calcAreaM2(d1EastBwRing) + calcAreaM2(spmtToA3),
+        center: d1Center,
+        camera: { center: [114.2665, 22.1596], zoom: 16.0, pitch: 56, bearing: -12 },
+        desc: '利用大氹天然凹灣建重型滾裝碼頭與抗超強颱風防波堤，專責將新箭體或需返屯門大修的火箭上落駁船，不與乘客碼頭混用。'
+      });
+
+      FACILITIES.push({
+        id: 'D1B', zone: 'Zone D', category: 'water', color: '#38bdf8',
+        name: 'D1-B. 大氹遮蔽深水港池水域（零填海）',
+        dims: '260×185m 靜水泊灣｜水深 -10m CD',
+        areaM2: calcAreaM2(basinRing),
+        center: [114.2664, 22.1592],
+        camera: { center: [114.2665, 22.1594], zoom: 16.1, pitch: 52, bearing: -10 },
+        desc: '防波堤圍蔽而成的全天候靜水港池，零填海大幅減少湧浪導致的重型箭體駁船停擺日數。'
+      });
+
+      const d2Center = [114.2584, 22.1728];
+      const d2PierRing = makeRect(d2Center[0], d2Center[1], 140, 75, -18);
+      const d2BwPt = localRotOffset(d2Center, -10, 62, -18);
+      const d2BwRing = makeRect(d2BwPt[0], d2BwPt[1], 140, 16, -18);
+      const d2TermPt = localRotOffset(d2Center, 10, -10, -18);
+      addExtrusion(d2PierRing, 5, 0, '#475569', 0.92, 'zoneD', 'D2');
+      addExtrusion(makeRect(d2TermPt[0], d2TermPt[1], 42, 22, -18), 12, 5, '#0ea5e9', 0.94, 'zoneD', 'D2');
+      addExtrusion(d2BwRing, 8, 0, '#334155', 0.95, 'zoneD', 'D2');
+      addOutline(d2PierRing, '#38bdf8', 'zoneD', 'D2', 2.0);
+
+      FACILITIES.push({
+        id: 'D2', zone: 'Zone D', category: 'surface', color: '#0284c7',
+        name: 'D2. 西北高速客輪碼頭及緊急疏散港池',
+        dims: '140×75m 碼頭｜客輪登岸亭｜140m 防波堤',
+        areaM2: calcAreaM2(d2PierRing) + calcAreaM2(d2BwRing),
+        center: d2Center,
+        camera: { center: d2Center, zoom: 16.4, pitch: 58, bearing: 150 },
+        desc: '背風高速雙體船碼頭（25 分鐘直達中環／機場），上岸即接 220m 有蓋自動步道連廊直入 P1 客運大樓，並兼作全島主緊急海路疏散碼頭。'
+      });
+
+      const d3Center = [114.2606, 22.1702];
+      const d3Ring = makeRect(d3Center[0], d3Center[1], 100, 75, -15);
+      addExtrusion(d3Ring, 4, 0, '#334155', 0.94, 'zoneD', 'D3');
+      addOutline(d3Ring, '#facc15', 'zoneD', 'D3', 2.2);
+      const hp1 = localRotOffset(d3Center, -24, 0, -15);
+      const hp2 = localRotOffset(d3Center, 24, 0, -15);
+      addExtrusion(makeCircle(hp1[0], hp1[1], 13, 24), 5, 4, '#eab308', 0.95, 'zoneD', 'D3');
+      addExtrusion(makeCircle(hp2[0], hp2[1], 13, 24), 5, 4, '#eab308', 0.95, 'zoneD', 'D3');
+
+      FACILITIES.push({
+        id: 'D3', zone: 'Zone D', category: 'surface', color: '#eab308',
+        name: 'D3. 雙機位直升機坪及 VIP eVTOL 停機坪',
+        dims: '100×75m｜2×Ø26m 重型起降坪',
+        areaM2: calcAreaM2(d3Ring),
+        center: d3Center,
+        camera: { center: d3Center, zoom: 16.5, pitch: 58, bearing: 155 },
+        desc: '供 12 分鐘直飛中環／赤鱲角之 eVTOL 與直升機起降，透過 180m 專屬有蓋 VIP 擺渡廊道直連 P1 太空客運大樓，並兼作醫療後送點。'
+      });
+
+      // =======================================================================
+      // NEW v3.0 ZONE P: SPACEPORT PASSENGER TERMINAL & 3D GRADE-SEPARATED BOARDING
+      // =======================================================================
+      // P1: Spaceport Passenger Terminal [114.2590, 22.1709] (130m x 80m, tiered glass/concrete h=22m)
+      const p1Center = [114.2590, 22.1709];
+      const p1BaseRing = makeRect(p1Center[0], p1Center[1], 130, 80, -18);
+      const p1ConcourseRing = makeRect(p1Center[0], p1Center[1], 112, 54, -18);
+      const p1RoofPt = localRotOffset(p1Center, 0, 4, -18);
+      const p1RoofRing = makeRect(p1RoofPt[0], p1RoofPt[1], 92, 32, -18);
+      // Covered travellator skybridge from D2 Ferry Pier to P1 (215m x 12m, elevated)
+      const p1FerryBridge = makeCorridor(d2Center, localRotOffset(p1Center, -12, 34, -18), 12);
+      // Covered VIP eVTOL gallery from D3 Vertiport to P1 (175m x 10m)
+      const p1HeliBridge = makeCorridor(d3Center, localRotOffset(p1Center, 58, -12, -18), 10);
+
+      addExtrusion(p1BaseRing, 10, 0, '#065f46', 0.94, 'zoneP', 'P1');
+      addExtrusion(p1ConcourseRing, 18, 10, '#10b981', 0.95, 'zoneP', 'P1');
+      addExtrusion(p1RoofRing, 23, 18, '#6ee7b7', 0.96, 'zoneP', 'P1');
+      addExtrusion(p1FerryBridge, 11, 5, '#34d399', 0.92, 'zoneP', 'P1');
+      addExtrusion(p1HeliBridge, 10, 4, '#34d399', 0.92, 'zoneP', 'P1');
+      addOutline(p1BaseRing, '#6ee7b7', 'zoneP', 'P1', 2.4);
+
+      const p1Area = calcAreaM2(p1BaseRing) + calcAreaM2(p1FerryBridge) + calcAreaM2(p1HeliBridge);
+      FACILITIES.push({
+        id: 'P1', zone: 'Zone P', category: 'surface', color: '#10b981',
+        name: 'P1. 蒲台太空客運大樓及海空接駁連廊',
+        dims: '130×80m (h=23m)｜215m 碼頭連廊｜175m 機坪廊道',
+        areaM2: p1Area,
+        center: p1Center,
+        camera: { center: [114.2594, 22.1714], zoom: 16.4, pitch: 58, bearing: 145 },
+        desc: '位於西北防爆山影區（距發射塔逾 1.78 km），採機場級三層設計：L1 辦理登機、託運、CIQ 海關與快速太空體檢；L2 設安檢、3G 簡報室與抗爆海景候機貴賓廳；B1 直駁地下穿山專列月台。'
+      });
+
+      // P2: Dedicated Underground Passenger APM Tunnel (Zero Surface Land!)
+      const p2MidPt = [114.2650, 22.1658];
+      const p2MidRing = makeRect(p2MidPt[0], p2MidPt[1], 75, 36, 36);
+      addFlatPoly(p2MidRing, '#10b981', 0.25, '#6ee7b7', 'zoneP', 'P2');
+      const p2MainLen = Math.round(polylineLengthM(FLOW_PATHS.paxApmToPadA) + haversineDistanceM([114.2688, 22.1628], [114.2750, 22.1636]));
+
+      FACILITIES.push({
+        id: 'P2', zone: 'Zone P', category: 'underground', color: '#34d399',
+        name: 'P2. 獨立貫山乘客專列隧道 (地下 APM)',
+        dims: `全長 ${p2MainLen.toLocaleString()}m × 10m（地下 -25m，零地面）`,
+        areaM2: p2MainLen * 10 + calcAreaM2(p2MidRing),
+        center: p2MidPt,
+        camera: { center: [114.2650, 22.1658], zoom: 15.2, pitch: 54, bearing: -25 },
+        desc: '全密封正壓無軌膠輪／磁浮自動旅客捷運（APM）專線，深入實心花崗岩山體 -25m，與 B1 低溫油管相隔逾 200m；乘客 3 分鐘安全穿山直達雙塔地下防爆登機廳，與地面支架 100% 零交叉。'
+      });
+
+      // P3: Pad A & B Underground Boarding Vestibules + 110m High-Altitude Crew/Passenger Access Arms (CAA)
+      const p3ACenter = [114.2716, 22.1611];
+      const p3BCenter = [114.2750, 22.1636];
+      const p3ARing = makeRect(p3ACenter[0], p3ACenter[1], 44, 32, 35);
+      const p3BRing = makeRect(p3BCenter[0], p3BCenter[1], 44, 32, 35);
+      addFlatPoly(p3ARing, '#10b981', 0.32, '#6ee7b7', 'zoneP', 'P3');
+      addFlatPoly(p3BRing, '#10b981', 0.32, '#6ee7b7', 'zoneP', 'P3');
+
+      FACILITIES.push({
+        id: 'P3', zone: 'Zone P', category: 'underground', color: '#059669',
+        name: 'P3. 雙塔地下登機廳與 110m 高空登機臂 (CAA)',
+        dims: '2×(44×32m) 地下防爆廳｜塔內高速電梯｜110m 登機橋',
+        areaM2: calcAreaM2(p3ARing) + calcAreaM2(p3BRing),
+        center: p3ACenter,
+        camera: { center: [114.2724, 22.1608], zoom: 16.9, pitch: 65, bearing: -40 },
+        desc: '乘客由 APM 步入發射塔底部防爆廳，乘塔身雙組抗爆高速電梯直上 110m 高空恆溫白室，經全封閉伸縮登機臂（CAA）直接步入 Starship 客艙，T-10 分鐘自動收合退避。'
+      });
+
+      // =======================================================================
+      // NEW v3.0 ZONE F: STARSHIP CRADLE DEPOT, PRE-FUELING BAY & SEGREGATED LOOP
+      // =======================================================================
+      // F1: Cradle Depot, Fast-Charging & Maintenance Yard [114.2676, 22.1632] (145m x 88m)
+      const f1Center = [114.2676, 22.1632];
+      const f1Ring = makeRect(f1Center[0], f1Center[1], 145, 88, 28);
+      addExtrusion(f1Ring, 4, 0, '#334155', 0.92, 'zoneF', 'F1');
+      addOutline(f1Ring, '#fbbf24', 'zoneF', 'F1', 2.4);
+      // Maintenance & Clamp Calibration Shed (46m x 32m x 18m)
+      const f1ShedPt = localRotOffset(f1Center, -44, 16, 28);
+      addExtrusion(makeRect(f1ShedPt[0], f1ShedPt[1], 46, 32, 28), 18, 4, '#d97706', 0.95, 'zoneF', 'F1');
+      // 4 Parked Empty Octagonal Cradles inside F1 Depot (ready / charging)
+      const depotCradleOffsets = [[8, 18], [38, 18], [8, -18], [38, -18]];
+      depotCradleOffsets.forEach(([lx, ly]) => {
+        const pt = localRotOffset(f1Center, lx, ly, 28);
+        draw3DCradle(pt, false, 'zoneF', 'F1');
+      });
+
+      FACILITIES.push({
+        id: 'F1', zone: 'Zone F', category: 'surface', color: '#f59e0b',
+        name: 'F1. 火箭支架停放、快充與液壓夾具檢修庫',
+        dims: '145×88m｜6 工位 (Ø18m 電動支架)｜18m 校準廠房',
+        areaM2: calcAreaM2(f1Ring),
+        center: f1Center,
+        camera: { center: f1Center, zoom: 16.5, pitch: 60, bearing: -25 },
+        desc: '專責停放及維護 6 台 48 軸自行式電動 SPMT 承載支架（最大載重 600 t）。空支架經靠山內環返回後在此快充、校準 6 組液壓夾緊鉗及 20 組底部鎖定銷，確保隨時出車迎箭。'
+      });
+
+      // F2: Pre-Fueling / Cryo-Proofing Prep Bay [114.2706, 22.1627] + 2 Pad Empty Staging Bays
+      const f2Center = [114.2706, 22.1627];
+      const f2Ring = makeRect(f2Center[0], f2Center[1], 115, 70, 35);
+      addExtrusion(f2Ring, 4, 0, '#1e293b', 0.93, 'zoneF', 'F2');
+      addOutline(f2Ring, '#facc15', 'zoneF', 'F2', 2.4);
+      // Dual Cryo-Proofing Umbilical Towers (12m x 12m x 36m)
+      const umb1 = localRotOffset(f2Center, -26, 16, 35);
+      const umb2 = localRotOffset(f2Center, 26, 16, 35);
+      addExtrusion(makeRect(umb1[0], umb1[1], 12, 12, 35), 36, 4, '#0284c7', 0.96, 'zoneF', 'F2');
+      addExtrusion(makeRect(umb2[0], umb2[1], 12, 12, 35), 36, 4, '#0284c7', 0.96, 'zoneF', 'F2');
+      // Cryo umbilical pipe bridge linking F2 north directly to A4 Subcoolers
+      const f2PipeBridge = makeCorridor(f2Center, localRotOffset(a4Center, -12, -55, 35), 10);
+      addExtrusion(f2PipeBridge, 9, 4, '#38bdf8', 0.9, 'zoneF', 'F2');
+      // Active 3D Loaded Cradle carrying Starship undergoing Cryo-Proofing inside F2!
+      draw3DCradle(localRotOffset(f2Center, -12, -8, 35), true, 'zoneF', 'F2');
+
+      // 2 Empty Cradle Catch-Staging Bays adjacent to Pad A and Pad B (42m x 42m each)
+      const stgA = [114.2709, 22.1601];
+      const stgB = [114.2743, 22.1626];
+      const stgARing = makeRect(stgA[0], stgA[1], 42, 42, 35);
+      const stgBRing = makeRect(stgB[0], stgB[1], 42, 42, 35);
+      addExtrusion(stgARing, 4, 0, '#334155', 0.92, 'zoneF', 'F2');
+      addExtrusion(stgBRing, 4, 0, '#334155', 0.92, 'zoneF', 'F2');
+      addOutline(stgARing, '#22d3ee', 'zoneF', 'F2', 2.0);
+      addOutline(stgBRing, '#22d3ee', 'zoneF', 'F2', 2.0);
+      // Place 1 Empty Cradle waiting on Pad A staging bay & 1 Loaded Cradle transiting outer track!
+      draw3DCradle(stgA, false, 'zoneF', 'F2');
+      draw3DCradle(stgB, false, 'zoneF', 'F2');
+      draw3DCradle([114.2708, 22.1608], true, 'zoneF', 'F3');
+
+      const f2Area = calcAreaM2(f2Ring) + calcAreaM2(stgARing) + calcAreaM2(stgBRing);
+      FACILITIES.push({
+        id: 'F2', zone: 'Zone F', category: 'surface', color: '#eab308',
+        name: 'F2. 支架預冷／入油準備站與雙塔空支架緩衝灣',
+        dims: '115×70m 預冷站｜2×36m 臍帶塔｜2×(42×42m) 緩衝灣',
+        areaM2: f2Area,
+        center: f2Center,
+        camera: { center: f2Center, zoom: 16.5, pitch: 60, bearing: -30 },
+        desc: '緊貼 A4 過冷站，支架載箭或空支架進入此處接駁低溫臍帶完成管路吹掃、氣密檢漏與低溫預冷（免除地面拖運 5,000 噸滿油火箭風險），隨後直送發射台疊合主加注；雙塔側緩衝灣確保火箭一落塔即有空支架秒速接應。'
+      });
+
+      // F3: Segregated Heavy Loaded Outer Track (24m) & Empty Cradle Inner Return Loop (14m)
+      const f3OuterSegs = [
+        makeCorridor([114.2722, 22.1605], [114.2707, 22.1605], 24),
+        makeCorridor([114.2707, 22.1605], [114.2693, 22.1618], 24),
+        makeCorridor([114.2693, 22.1618], [114.2706, 22.1627], 24),
+        makeCorridor([114.2706, 22.1627], [114.2734, 22.1624], 24),
+        makeCorridor([114.2734, 22.1624], [114.2756, 22.1630], 24)
+      ];
+      const f3InnerSegs = [
+        makeCorridor([114.2752, 22.1638], [114.2731, 22.1636], 14),
+        makeCorridor([114.2731, 22.1636], [114.2704, 22.1636], 14),
+        makeCorridor([114.2704, 22.1636], [114.2676, 22.1632], 14),
+        makeCorridor([114.2676, 22.1632], [114.2672, 22.1619], 14),
+        makeCorridor([114.2672, 22.1619], [114.2692, 22.1606], 14),
+        makeCorridor([114.2692, 22.1606], [114.2709, 22.1601], 14)
+      ];
+      f3OuterSegs.forEach(r => addExtrusion(r, 3, 0, '#78350f', 0.85, 'zoneF', 'F3'));
+      f3InnerSegs.forEach(r => addExtrusion(r, 2.5, 0, '#164e63', 0.85, 'zoneF', 'F3'));
+
+      const f3Area = [...f3OuterSegs, ...f3InnerSegs].reduce((s, r) => s + calcAreaM2(r), 0) * 0.88; // Deduct intersection overlap
+      FACILITIES.push({
+        id: 'F3', zone: 'Zone F', category: 'surface', color: '#22d3ee',
+        name: 'F3. 重載外環 (24m) 與空支架回程內環 (14m) 路網',
+        dims: '臨海 24m 重載單向道｜靠山 14m 空載單向回程道',
+        areaM2: f3Area,
+        center: [114.2705, 22.1620],
+        camera: { center: [114.2708, 22.1620], zoom: 15.9, pitch: 55, bearing: -25 },
+        desc: '徹底實現「重載與空載單向分流」：載有 50–71m 高火箭的重載支架行臨海 24m 闊無障礙外環；卸箭後的空支架即時轉入靠山北側 14m 內環高速返回 F1 庫與緩衝灣，絕無對頭衝突且與地下乘客動線零交集。'
+      });
+
+      // =======================================================================
+      // ZONE E: HERITAGE & ECOLOGICAL CONSERVATION EXCLUSION ZONES (v2.0 Preserved)
+      // =======================================================================
+      const e1Center = [114.2555, 22.1590];
+      const e1Ring = makeCircle(e1Center[0], e1Center[1], 220, 48);
+      addFlatPoly(e1Ring, '#10b981', 0.22, '#34d399', 'conservation', 'E1');
+      FACILITIES.push({
+        id: 'E1', zone: 'Zone E', category: 'conservation', color: '#10b981',
+        name: 'E1. 蒲台石刻法定古蹟保護範圍（零開發）',
+        dims: '半徑 220m 文物及微震緩衝保護圈',
+        areaM2: calcAreaM2(e1Ring),
+        center: e1Center,
+        camera: { center: e1Center, zoom: 15.8, pitch: 50, bearing: -15 },
+        desc: '嚴格保護法定古蹟「蒲台石刻」，距所有發射、支架及客運設施超過 1.1 km。'
+      });
+
+      const e2Center = [114.2528, 22.1628];
+      const e2Ring = makeRect(e2Center[0], e2Center[1], 360, 290, 15);
+      addFlatPoly(e2Ring, '#10b981', 0.20, '#34d399', 'conservation', 'E2');
+      FACILITIES.push({
+        id: 'E2', zone: 'Zone E', category: 'conservation', color: '#10b981',
+        name: 'E2. 大灣村落、沙灘及公眾碼頭保育區（零開發）',
+        dims: '360×290m 鄉郊人文與海岸保留區',
+        areaM2: calcAreaM2(e2Ring),
+        center: e2Center,
+        camera: { center: e2Center, zoom: 15.6, pitch: 50, bearing: -10 },
+        desc: '完整保留大灣村落、天后廟、沙灘及原有公眾碼頭，與西北太空客運大樓相隔超過 1 km。'
+      });
+
+      const e3Center = [114.2568, 22.1544];
+      const e3Ring = makeRect(e3Center[0], e3Center[1], 520, 210, -24);
+      addFlatPoly(e3Ring, '#10b981', 0.20, '#34d399', 'conservation', 'E3');
+      FACILITIES.push({
+        id: 'E3', zone: 'Zone E', category: 'conservation', color: '#10b981',
+        name: 'E3. 昂裝半島、126號燈塔及佛手岩自然保育區',
+        dims: '520×210m 奇岩海岸保護帶',
+        areaM2: calcAreaM2(e3Ring),
+        center: e3Center,
+        camera: { center: e3Center, zoom: 15.6, pitch: 52, bearing: -25 },
+        desc: '香港最南端標誌性海蝕地貌自然保育帶，100% 免受施工及填海影響。'
+      });
+    }
+
+    buildSpaceportModel();
+
+    // =========================================================================
+    // 3. INITIALIZE MAPLIBRE GL JS WITH REAL SATELLITE & AWS TERRARIUM 3D DEM
+    // =========================================================================
+    const BASEMAPS = {
+      'esri-sat': {
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+        attribution: 'Tiles © Esri — World Imagery'
+      },
+      'hk-landsd': {
+        tiles: ['https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/wgs84/{z}/{x}/{y}.png'],
+        attribution: '© 香港特別行政區政府地政總署 LandsD'
+      },
+      'esri-topo': {
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],
+        attribution: 'Tiles © Esri — World Topo Map'
+      }
+    };
+
+    let map;
+    try {
+      map = new maplibregl.Map({
+        container: 'map',
+        center: [114.2645, 22.1652],
+        zoom: 14.35,
+        pitch: 58,
+        bearing: -22,
+        maxPitch: 80,
+        antialias: true,
+        style: {
+          version: 8,
+          sources: {
+            'basemap-esri-sat': { type: 'raster', tiles: BASEMAPS['esri-sat'].tiles, tileSize: 256, maxzoom: 19, attribution: BASEMAPS['esri-sat'].attribution },
+            'basemap-hk-landsd': { type: 'raster', tiles: BASEMAPS['hk-landsd'].tiles, tileSize: 256, maxzoom: 19, attribution: BASEMAPS['hk-landsd'].attribution },
+            'basemap-esri-topo': { type: 'raster', tiles: BASEMAPS['esri-topo'].tiles, tileSize: 256, maxzoom: 19, attribution: BASEMAPS['esri-topo'].attribution },
+            'terrain-dem': {
+              type: 'raster-dem',
+              tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+              encoding: 'terrarium',
+              tileSize: 256,
+              maxzoom: 15
+            }
+          },
+          layers: [
+            { id: 'layer-esri-sat', type: 'raster', source: 'basemap-esri-sat', layout: { visibility: 'visible' } },
+            { id: 'layer-hk-landsd', type: 'raster', source: 'basemap-hk-landsd', layout: { visibility: 'none' } },
+            { id: 'layer-esri-topo', type: 'raster', source: 'basemap-esri-topo', layout: { visibility: 'none' } }
+          ],
+          terrain: { source: 'terrain-dem', exaggeration: 1.15 }
+        }
+      });
+
+      map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+      map.addControl(new maplibregl.ScaleControl({ maxWidth: 160, unit: 'metric' }), 'bottom-right');
+    } catch (err) {
+      showToast('地圖引擎初始化失敗：請檢查瀏覽器 WebGL 支援。');
+      console.error(err);
+    }
+
+    // =========================================================================
+    // 4. LOAD ALL GEOJSON LAYERS, FLOW ROUTES, ANIMATED AGENTS & LANDMARK TAGS
+    // =========================================================================
+    const LANDMARK_MARKERS = [];
+    const LAYER_STATE = {
+      zoneP: true, paxFlow: true, zoneF: true, cradleFlow: true,
+      zoneA: true, zoneB: true, zoneC: true, zoneD: true,
+      evac: true, cable: true, safety: true, conservation: true, old525: false, refs: true
+    };
+
+    map.on('load', () => {
+      // 4.1 3D Extrusions, Outlines & Flat Zone Polygons
+      map.addSource('sp-extrusions', { type: 'geojson', data: { type: 'FeatureCollection', features: EXTRUSION_FEATURES } });
+      map.addSource('sp-outlines', { type: 'geojson', data: { type: 'FeatureCollection', features: OUTLINE_FEATURES } });
+      map.addSource('sp-flatpolys', { type: 'geojson', data: { type: 'FeatureCollection', features: FLAT_POLY_FEATURES } });
+
+      ['zoneA', 'zoneB', 'zoneC', 'zoneD', 'zoneP', 'zoneF'].forEach(grp => {
+        map.addLayer({
+          id: `ext-${grp}`,
+          type: 'fill-extrusion',
+          source: 'sp-extrusions',
+          filter: ['==', ['get', 'group'], grp],
+          paint: {
+            'fill-extrusion-color': ['get', 'color'],
+            'fill-extrusion-height': ['get', 'height'],
+            'fill-extrusion-base': ['get', 'base'],
+            'fill-extrusion-opacity': ['get', 'opacity']
+          }
+        });
+        map.addLayer({
+          id: `out-${grp}`,
+          type: 'line',
+          source: 'sp-outlines',
+          filter: ['==', ['get', 'group'], grp],
+          paint: { 'line-color': ['get', 'color'], 'line-width': ['get', 'width'] }
+        });
+      });
+
+      [
+        { grp: 'zoneD', id: 'flat-zoneD', dash: [3, 2] },
+        { grp: 'zoneB', id: 'flat-zoneB', dash: [4, 2] },
+        { grp: 'zoneP', id: 'flat-zoneP', dash: [3, 2] },
+        { grp: 'conservation', id: 'flat-conservation', dash: [5, 3] }
+      ].forEach(cfg => {
+        map.addLayer({
+          id: `${cfg.id}-fill`,
+          type: 'fill',
+          source: 'sp-flatpolys',
+          filter: ['==', ['get', 'group'], cfg.grp],
+          paint: { 'fill-color': ['get', 'color'], 'fill-opacity': ['get', 'opacity'] }
+        });
+        map.addLayer({
+          id: `${cfg.id}-line`,
+          type: 'line',
+          source: 'sp-flatpolys',
+          filter: ['==', ['get', 'group'], cfg.grp],
+          paint: { 'line-color': ['get', 'lineColor'], 'line-width': 2.3, 'line-dasharray': cfg.dash }
+        });
+      });
+
+      // 4.2 Zone B: Trans-Mountain Cryogenic & HV Utility Tunnel
+      map.addSource('zoneB-tunnel', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [{
+            type: 'Feature',
+            properties: { facId: 'B1' },
+            geometry: { type: 'LineString', coordinates: [[114.2632, 22.1726], [114.2670, 22.1668], [114.2712, 22.1643]] }
+          }]
+        }
+      });
+      map.addLayer({ id: 'zoneB-tunnel-glow', type: 'line', source: 'zoneB-tunnel', paint: { 'line-color': '#a855f7', 'line-width': 9, 'line-opacity': 0.32 } });
+      map.addLayer({ id: 'zoneB-tunnel-dash', type: 'line', source: 'zoneB-tunnel', paint: { 'line-color': '#c084fc', 'line-width': 3.2, 'line-dasharray': [3, 2] } });
+
+      // 4.3 NEW v3.0: PASSENGER FLOW ROUTES (Ferry/Helipad Walkways + Underground APM Tunnel)
+      map.addSource('pax-flow-src', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            { type: 'Feature', properties: { kind: 'walkway' }, geometry: { type: 'LineString', coordinates: FLOW_PATHS.paxFerryToTerm } },
+            { type: 'Feature', properties: { kind: 'walkway' }, geometry: { type: 'LineString', coordinates: FLOW_PATHS.paxHeliToTerm } },
+            { type: 'Feature', properties: { kind: 'apm' }, geometry: { type: 'LineString', coordinates: FLOW_PATHS.paxApmToPadA } },
+            { type: 'Feature', properties: { kind: 'apm' }, geometry: { type: 'LineString', coordinates: FLOW_PATHS.paxApmToPadB } }
+          ]
+        }
+      });
+      map.addLayer({
+        id: 'pax-flow-glow',
+        type: 'line',
+        source: 'pax-flow-src',
+        paint: { 'line-color': '#10b981', 'line-width': 10, 'line-opacity': 0.30 }
+      });
+      map.addLayer({
+        id: 'pax-flow-line',
+        type: 'line',
+        source: 'pax-flow-src',
+        paint: {
+          'line-color': ['match', ['get', 'kind'], 'walkway', '#6ee7b7', '#34d399'],
+          'line-width': ['match', ['get', 'kind'], 'walkway', 3.5, 4.2],
+          'line-dasharray': ['match', ['get', 'kind'], 'walkway', ['literal', [1, 0]], ['literal', [4, 2]]]
+        }
+      });
+
+      // 4.4 NEW v3.0: SEGREGATED CRADLE LOGISTICS ROUTES (Loaded Outer vs Empty Inner)
+      map.addSource('cradle-flow-src', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            { type: 'Feature', properties: { kind: 'loaded' }, geometry: { type: 'LineString', coordinates: FLOW_PATHS.cradleLoadedMain } },
+            { type: 'Feature', properties: { kind: 'loaded' }, geometry: { type: 'LineString', coordinates: FLOW_PATHS.cradleLoadedPadB } },
+            { type: 'Feature', properties: { kind: 'empty' }, geometry: { type: 'LineString', coordinates: FLOW_PATHS.cradleEmptyReturn } },
+            { type: 'Feature', properties: { kind: 'empty' }, geometry: { type: 'LineString', coordinates: FLOW_PATHS.cradleEmptyPadAExit } }
+          ]
+        }
+      });
+      map.addLayer({
+        id: 'cradle-loaded-glow',
+        type: 'line',
+        source: 'cradle-flow-src',
+        filter: ['==', ['get', 'kind'], 'loaded'],
+        paint: { 'line-color': '#f59e0b', 'line-width': 11, 'line-opacity': 0.35 }
+      });
+      map.addLayer({
+        id: 'cradle-loaded-line',
+        type: 'line',
+        source: 'cradle-flow-src',
+        filter: ['==', ['get', 'kind'], 'loaded'],
+        paint: { 'line-color': '#fbbf24', 'line-width': 4.2 }
+      });
+      map.addLayer({
+        id: 'cradle-empty-glow',
+        type: 'line',
+        source: 'cradle-flow-src',
+        filter: ['==', ['get', 'kind'], 'empty'],
+        paint: { 'line-color': '#06b6d4', 'line-width': 9, 'line-opacity': 0.32 }
+      });
+      map.addLayer({
+        id: 'cradle-empty-line',
+        type: 'line',
+        source: 'cradle-flow-src',
+        filter: ['==', ['get', 'kind'], 'empty'],
+        paint: { 'line-color': '#22d3ee', 'line-width': 3.5, 'line-dasharray': [3, 2] }
+      });
+
+      // 4.5 Live Animated Flow Agents (Moving Shuttles, Loaded Cradles & Empty Cradles)
+      map.addSource('flow-agents-src', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] }
+      });
+      map.addLayer({
+        id: 'flow-agents-pax',
+        type: 'circle',
+        source: 'flow-agents-src',
+        filter: ['==', ['get', 'agentType'], 'pax'],
+        paint: {
+          'circle-radius': 6,
+          'circle-color': '#34d399',
+          'circle-stroke-width': 2.2,
+          'circle-stroke-color': '#ffffff'
+        }
+      });
+      map.addLayer({
+        id: 'flow-agents-loaded',
+        type: 'circle',
+        source: 'flow-agents-src',
+        filter: ['==', ['get', 'agentType'], 'loaded'],
+        paint: {
+          'circle-radius': 7.5,
+          'circle-color': '#f59e0b',
+          'circle-stroke-width': 2.5,
+          'circle-stroke-color': '#fef08a'
+        }
+      });
+      map.addLayer({
+        id: 'flow-agents-empty',
+        type: 'circle',
+        source: 'flow-agents-src',
+        filter: ['==', ['get', 'agentType'], 'empty'],
+        paint: {
+          'circle-radius': 5.8,
+          'circle-color': '#22d3ee',
+          'circle-stroke-width': 2,
+          'circle-stroke-color': '#ffffff'
+        }
+      });
+
+      // 4.6 Fire & Emergency Evacuation Routes
+      map.addSource('evac-src', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            { type: 'Feature', properties: { kind: 'fire' }, geometry: { type: 'LineString', coordinates: [[114.2660, 22.1602], [114.2642, 22.1638], [114.2693, 22.1618], [114.2722, 22.1605], [114.2756, 22.1630]] } },
+            { type: 'Feature', properties: { kind: 'escape' }, geometry: { type: 'LineString', coordinates: [[114.2642, 22.1638], [114.2670, 22.1668], [114.2624, 22.1720], [114.2606, 22.1702], [114.2584, 22.1728]] } },
+            { type: 'Feature', properties: { kind: 'sea_evac' }, geometry: { type: 'LineString', coordinates: [[114.2584, 22.1728], [114.2535, 22.1765], [114.2460, 22.1815]] } }
+          ]
+        }
+      });
+      map.addLayer({
+        id: 'evac-lines',
+        type: 'line',
+        source: 'evac-src',
+        paint: {
+          'line-color': ['match', ['get', 'kind'], 'fire', '#fb7185', 'escape', '#f43f5e', '#38bdf8'],
+          'line-width': ['match', ['get', 'kind'], 'escape', 3.2, 2.5],
+          'line-dasharray': [2.5, 2]
+        }
+      });
+
+      // 4.7 Submarine HV Cable Corridor
+      map.addSource('cable-src', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            { type: 'Feature', geometry: { type: 'LineString', coordinates: [[114.2695, 22.1734], [114.2675, 22.1785], [114.2620, 22.1860], [114.2520, 22.1980]] } },
+            { type: 'Feature', geometry: { type: 'LineString', coordinates: [[114.2700, 22.1734], [114.2683, 22.1785], [114.2630, 22.1860], [114.2532, 22.1980]] } }
+          ]
+        }
+      });
+      map.addLayer({ id: 'cable-glow', type: 'line', source: 'cable-src', paint: { 'line-color': '#facc15', 'line-width': 6, 'line-opacity': 0.24 } });
+      map.addLayer({ id: 'cable-line', type: 'line', source: 'cable-src', paint: { 'line-color': '#fde047', 'line-width': 2.4, 'line-dasharray': [5, 2] } });
+
+      // 4.8 Safety Distance Buffers + SE 135° Launch Trajectory + Catch Approach
+      const midPad = [114.2739, 22.1618];
+      map.addSource('safety-src', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            { type: 'Feature', properties: { kind: 'r400' }, geometry: { type: 'Polygon', coordinates: [makeCircle(114.2722, 22.1605, 400, 64)] } },
+            { type: 'Feature', properties: { kind: 'r400' }, geometry: { type: 'Polygon', coordinates: [makeCircle(114.2756, 22.1630, 400, 64)] } },
+            { type: 'Feature', properties: { kind: 'r1200' }, geometry: { type: 'Polygon', coordinates: [makeCircle(midPad[0], midPad[1], 1200, 72)] } },
+            { type: 'Feature', properties: { kind: 'r8000' }, geometry: { type: 'Polygon', coordinates: [makeCircle(midPad[0], midPad[1], 8000, 96)] } },
+            { type: 'Feature', properties: { kind: 'launch_traj' }, geometry: { type: 'LineString', coordinates: [midPad, offsetPt(midPad[0], midPad[1], 2200, -2200)] } },
+            { type: 'Feature', properties: { kind: 'catch_traj' }, geometry: { type: 'LineString', coordinates: [offsetPt(midPad[0], midPad[1], 2400, -900), offsetPt(midPad[0], midPad[1], 900, -350), midPad] } }
+          ]
+        }
+      });
+      map.addLayer({
+        id: 'safety-rings',
+        type: 'line',
+        source: 'safety-src',
+        filter: ['in', ['get', 'kind'], ['literal', ['r400', 'r1200', 'r8000']]],
+        paint: {
+          'line-color': ['match', ['get', 'kind'], 'r400', '#fb923c', 'r1200', '#facc15', '#ef4444'],
+          'line-width': ['match', ['get', 'kind'], 'r8000', 2.4, 1.8],
+          'line-dasharray': [4, 3],
+          'line-opacity': 0.78
+        }
+      });
+      map.addLayer({ id: 'safety-launch-traj', type: 'line', source: 'safety-src', filter: ['==', ['get', 'kind'], 'launch_traj'], paint: { 'line-color': '#f97316', 'line-width': 4, 'line-dasharray': [5, 2] } });
+      map.addLayer({ id: 'safety-catch-traj', type: 'line', source: 'safety-src', filter: ['==', ['get', 'kind'], 'catch_traj'], paint: { 'line-color': '#2dd4bf', 'line-width': 3.5, 'line-dasharray': [3, 2] } });
+
+      // 4.9 Old 5.25 km² Reclamation Comparison Box
+      map.addSource('old525-src', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'Polygon', coordinates: [makeRect(114.269, 22.161, 3500, 1500, 25)] } } });
+      map.addLayer({ id: 'old525-fill', type: 'fill', source: 'old525-src', layout: { visibility: 'none' }, paint: { 'fill-color': '#ef4444', 'fill-opacity': 0.16 } });
+      map.addLayer({ id: 'old525-line', type: 'line', source: 'old525-src', layout: { visibility: 'none' }, paint: { 'line-color': '#f87171', 'line-width': 3, 'line-dasharray': [5, 3] } });
+
+      // 4.10 Scale References: FIFA Pitch & Boeing 777
+      const pitchPt = [114.2698, 22.1592];
+      const b777Pt = [114.2712, 22.1586];
+      map.addSource('refs-src', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            { type: 'Feature', properties: { color: '#22c55e', h: 2 }, geometry: { type: 'Polygon', coordinates: [makeRect(pitchPt[0], pitchPt[1], 105, 68, 25)] } },
+            { type: 'Feature', properties: { color: '#38bdf8', h: 12 }, geometry: { type: 'Polygon', coordinates: [makeRect(b777Pt[0], b777Pt[1], 73.9, 6.2, 25)] } },
+            { type: 'Feature', properties: { color: '#38bdf8', h: 6 }, geometry: { type: 'Polygon', coordinates: [makeRect(b777Pt[0], b777Pt[1], 10, 64.8, 25)] } }
+          ]
+        }
+      });
+      map.addLayer({ id: 'refs-ext', type: 'fill-extrusion', source: 'refs-src', paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.92 } });
+
+      // 4.11 Interactive Measure Layers
+      map.addSource('measure-src', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({ id: 'measure-poly', type: 'fill', source: 'measure-src', filter: ['==', '$type', 'Polygon'], paint: { 'fill-color': '#f59e0b', 'fill-opacity': 0.22 } });
+      map.addLayer({ id: 'measure-line', type: 'line', source: 'measure-src', filter: ['==', '$type', 'LineString'], paint: { 'line-color': '#fbbf24', 'line-width': 3, 'line-dasharray': [2, 1.5] } });
+      map.addLayer({ id: 'measure-pts', type: 'circle', source: 'measure-src', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': 5.5, 'circle-color': '#f59e0b', 'circle-stroke-width': 2, 'circle-stroke-color': '#ffffff' } });
+
+      // 4.12 Real Po Toi Landmarks + NEW Zone P & Zone F Directional Tags
+      const landmarks = [
+        { coord: [114.2590, 22.1709], text: '🛫 P1 太空客運大樓 (CIQ/安檢/候機)', cls: 'pax', grp: 'zoneP' },
+        { coord: [114.2650, 22.1658], text: '🚇 P2 地下乘客專列 (-25m 零交叉)', cls: 'pax', grp: 'paxFlow' },
+        { coord: [114.2716, 22.1611], text: '🌉 P3 110m 高空登機臂 (CAA)', cls: 'pax', grp: 'zoneP' },
+        { coord: [114.2676, 22.1632], text: '🏗️ F1 支架停放/充電/檢修庫', cls: 'cradle', grp: 'zoneF' },
+        { coord: [114.2706, 22.1627], text: '❄️ F2 預冷/入油準備站', cls: 'cradle', grp: 'zoneF' },
+        { coord: [114.2709, 22.1601], text: '🔄 空支架緩衝灣 (重載外環)', cls: 'cradle', grp: 'cradleFlow' },
+        { coord: [114.2722, 22.1637], text: '⬅️ 空支架靠山回程內環 (14m)', cls: 'infra', grp: 'cradleFlow' },
+        { coord: [114.2555, 22.1590], text: '🏛️ E1 蒲台石刻法定古蹟 (保護)', cls: 'preserved' },
+        { coord: [114.2568, 22.1544], text: '🗼 E3 昂裝 / 126號燈塔 (保留)', cls: 'preserved' },
+        { coord: [114.2528, 22.1628], text: '🏘️ E2 大灣村落/沙灘 (保留)', cls: 'preserved' },
+        { coord: [114.2665, 22.1690], text: '▲ 蒲台主峰 242m (天然防爆屏障)', cls: '' },
+        { coord: [114.2485, 22.1845], text: '🏝️ 螺洲 Beaufort Island', cls: '' },
+        { coord: [114.2640, 22.1825], text: '⚡ 132/400kV 海底電纜 (往港島南)', cls: 'infra', grp: 'cable' },
+        { coord: offsetPt(midPad[0], midPad[1], 1400, -1400), text: '🚀 東南 135° 發射彈道 (南海公海)', cls: 'warning', grp: 'safety' },
+        { coord: offsetPt(midPad[0], midPad[1], 1650, -600), text: '🛬 助推器/飛船海面回收進場', cls: 'infra', grp: 'safety' },
+        { coord: [114.2698, 22.1592], text: '⚽ 足球場 & ✈️ B777 (1:1)', cls: '', grp: 'refs' }
+      ];
+      landmarks.forEach(lm => {
+        const el = document.createElement('div');
+        el.className = `landmark-tag ${lm.cls || ''}`;
+        el.textContent = lm.text;
+        const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
+          .setLngLat(lm.coord)
+          .addTo(map);
+        LANDMARK_MARKERS.push({ marker, grp: lm.grp || 'landmark' });
+      });
+
+      // 4.13 Click interaction on all 3D buildings & zone polygons
+      ['ext-zoneA', 'ext-zoneB', 'ext-zoneC', 'ext-zoneD', 'ext-zoneP', 'ext-zoneF', 'flat-zoneB-fill', 'flat-zoneD-fill', 'flat-zoneP-fill', 'flat-conservation-fill'].forEach(layerId => {
+        map.on('click', layerId, (e) => {
+          if (measureActive) return;
+          const facId = e.features?.[0]?.properties?.facId;
+          if (facId) focusFacility(facId, false);
+        });
+        map.on('mouseenter', layerId, () => { if (!measureActive) map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', layerId, () => { if (!measureActive) map.getCanvas().style.cursor = ''; });
+      });
+
+      // Collapse side panels automatically on narrow mobile screens
+      if (window.innerWidth < 768) {
+        togglePanel('left-panel-body');
+        togglePanel('right-panel-body');
+      }
+
+      // Start smooth directional flow animation
+      startFlowAnimation();
+    });
+
+    // Live Telemetry Bar
+    map.on('mousemove', (e) => {
+      document.getElementById('status-coords').textContent = `${e.lngLat.lat.toFixed(4)}°N, ${e.lngLat.lng.toFixed(4)}°E`;
+    });
+    map.on('move', () => {
+      document.getElementById('status-zoom').textContent = map.getZoom().toFixed(1);
+      document.getElementById('status-pitch').textContent = `${Math.round(map.getPitch())}°`;
+    });
+
+    // =========================================================================
+    // 5. SMOOTH DIRECTIONAL FLOW ANIMATION (PASSENGER APM + LOADED/EMPTY CRADLES)
+    // =========================================================================
+    let flowAnimRunning = true;
+    let flowAnimFrame = null;
+    let lastFlowUpdate = 0;
+
+    function toggleFlowAnimation() {
+      flowAnimRunning = !flowAnimRunning;
+      const btn = document.getElementById('btn-flow-anim');
+      if (flowAnimRunning) {
+        btn.textContent = '▶️ 動線模擬：開';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-teal-600/90 hover:bg-teal-500 text-white border border-teal-400/40 transition whitespace-nowrap';
+        startFlowAnimation();
+      } else {
+        btn.textContent = '⏸️ 動線模擬：停';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/70 transition whitespace-nowrap';
+        if (flowAnimFrame) cancelAnimationFrame(flowAnimFrame);
+      }
+    }
+
+    function startFlowAnimation() {
+      if (flowAnimFrame) cancelAnimationFrame(flowAnimFrame);
+      function tick(ts) {
+        if (!flowAnimRunning) return;
+        if (ts - lastFlowUpdate > 65 && map && map.getSource('flow-agents-src')) {
+          lastFlowUpdate = ts;
+          const tFast = (ts / 9500) % 1;
+          const tMed = (ts / 14000) % 1;
+          const tSlow = (ts / 22000) % 1;
+          const feats = [];
+
+          if (LAYER_STATE.paxFlow) {
+            // Passenger ferry & eVTOL shuttle arrivals + underground APM trains to Pad A & B
+            feats.push({ type: 'Feature', properties: { agentType: 'pax' }, geometry: { type: 'Point', coordinates: samplePolyline(FLOW_PATHS.paxFerryToTerm, tFast) } });
+            feats.push({ type: 'Feature', properties: { agentType: 'pax' }, geometry: { type: 'Point', coordinates: samplePolyline(FLOW_PATHS.paxHeliToTerm, (tFast + 0.5) % 1) } });
+            [0, 0.33, 0.66].forEach(off => {
+              feats.push({ type: 'Feature', properties: { agentType: 'pax' }, geometry: { type: 'Point', coordinates: samplePolyline(FLOW_PATHS.paxApmToPadA, (tMed + off) % 1) } });
+            });
+            [0.16, 0.5, 0.83].forEach(off => {
+              feats.push({ type: 'Feature', properties: { agentType: 'pax' }, geometry: { type: 'Point', coordinates: samplePolyline(FLOW_PATHS.paxApmToPadB, (tMed + off) % 1) } });
+            });
+          }
+
+          if (LAYER_STATE.cradleFlow) {
+            // Slow heavy Loaded Cradles moving along seaward outer track
+            [0, 0.5].forEach(off => {
+              feats.push({ type: 'Feature', properties: { agentType: 'loaded' }, geometry: { type: 'Point', coordinates: samplePolyline(FLOW_PATHS.cradleLoadedMain, (tSlow + off) % 1) } });
+            });
+            feats.push({ type: 'Feature', properties: { agentType: 'loaded' }, geometry: { type: 'Point', coordinates: samplePolyline(FLOW_PATHS.cradleLoadedPadB, (tSlow + 0.25) % 1) } });
+
+            // Faster Empty Cradles returning along inland foothill return loop
+            [0, 0.33, 0.66].forEach(off => {
+              feats.push({ type: 'Feature', properties: { agentType: 'empty' }, geometry: { type: 'Point', coordinates: samplePolyline(FLOW_PATHS.cradleEmptyReturn, (tMed + off) % 1) } });
+            });
+            feats.push({ type: 'Feature', properties: { agentType: 'empty' }, geometry: { type: 'Point', coordinates: samplePolyline(FLOW_PATHS.cradleEmptyPadAExit, tFast) } });
+          }
+
+          map.getSource('flow-agents-src').setData({ type: 'FeatureCollection', features: feats });
+        }
+        flowAnimFrame = requestAnimationFrame(tick);
+      }
+      flowAnimFrame = requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 6. CAMERA PRESETS, TERRAIN & LAYER VISIBILITY CONTROLS
+    // =========================================================================
+    const PRESETS = {
+      gmaps3d:  { center: [114.2645, 22.1652], zoom: 14.35, pitch: 58, bearing: -22 },
+      plan2d:   { center: [114.2665, 22.1665], zoom: 14.55, pitch: 0,  bearing: 0 },
+      zoneP:    { center: [114.2594, 22.1714], zoom: 16.3,  pitch: 56, bearing: 145 },
+      zoneF:    { center: [114.2706, 22.1622], zoom: 16.0,  pitch: 58, bearing: -28 },
+      zoneA:    { center: [114.2732, 22.1618], zoom: 16.4,  pitch: 64, bearing: -40 },
+      zoneC:    { center: [114.2642, 22.1742], zoom: 15.6,  pitch: 58, bearing: 150 },
+      compare:  { center: [114.2685, 22.1635], zoom: 13.4,  pitch: 35, bearing: -15 }
+    };
+
+    function flyPreset(key) {
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+      });
+      const active = document.getElementById(`btn-preset-${key}`);
+      if (active) active.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
+
+      if (key === 'compare') {
+        document.getElementById('chk-old525').checked = true;
+        toggleLayerGroup('old525', true);
+      }
+      map.flyTo({ ...PRESETS[key], duration: 1200, essential: true });
+    }
+
+    let terrainEnabled = true;
+    let terrainExag = 1.15;
+
+    function toggleTerrain() {
+      terrainEnabled = !terrainEnabled;
+      const btn = document.getElementById('btn-terrain');
+      if (terrainEnabled) {
+        map.setTerrain({ source: 'terrain-dem', exaggeration: terrainExag });
+        btn.textContent = '⛰️ 3D 地形：開';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-400/40 transition whitespace-nowrap';
+      } else {
+        map.setTerrain(null);
+        btn.textContent = '⛰️ 3D 地形：關';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/70 transition whitespace-nowrap';
+      }
+    }
+
+    function setTerrainExaggeration(val) {
+      terrainExag = parseFloat(val);
+      document.getElementById('exag-val').textContent = `${terrainExag.toFixed(2)}x`;
+      if (terrainEnabled) map.setTerrain({ source: 'terrain-dem', exaggeration: terrainExag });
+    }
+
+    function switchBasemap(key) {
+      ['esri-sat', 'hk-landsd', 'esri-topo'].forEach(k => {
+        if (map.getLayer(`layer-${k}`)) {
+          map.setLayoutProperty(`layer-${k}`, 'visibility', k === key ? 'visible' : 'none');
+        }
+      });
+    }
+
+    function toggleLayerGroup(group, visible) {
+      LAYER_STATE[group] = visible;
+      const vis = visible ? 'visible' : 'none';
+      const mapping = {
+        zoneP: ['ext-zoneP', 'out-zoneP', 'flat-zoneP-fill', 'flat-zoneP-line'],
+        paxFlow: ['pax-flow-glow', 'pax-flow-line', 'flow-agents-pax'],
+        zoneF: ['ext-zoneF', 'out-zoneF'],
+        cradleFlow: ['cradle-loaded-glow', 'cradle-loaded-line', 'cradle-empty-glow', 'cradle-empty-line', 'flow-agents-loaded', 'flow-agents-empty'],
+        zoneA: ['ext-zoneA', 'out-zoneA'],
+        zoneB: ['ext-zoneB', 'out-zoneB', 'flat-zoneB-fill', 'flat-zoneB-line', 'zoneB-tunnel-glow', 'zoneB-tunnel-dash'],
+        zoneC: ['ext-zoneC', 'out-zoneC'],
+        zoneD: ['ext-zoneD', 'out-zoneD', 'flat-zoneD-fill', 'flat-zoneD-line'],
+        evac: ['evac-lines'],
+        cable: ['cable-glow', 'cable-line'],
+        safety: ['safety-rings', 'safety-launch-traj', 'safety-catch-traj'],
+        conservation: ['flat-conservation-fill', 'flat-conservation-line'],
+        old525: ['old525-fill', 'old525-line'],
+        refs: ['refs-ext']
+      };
+      (mapping[group] || []).forEach(id => {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis);
+      });
+      if (['zoneP', 'paxFlow', 'zoneF', 'cradleFlow', 'cable', 'safety', 'refs'].includes(group)) {
+        LANDMARK_MARKERS.filter(m => m.grp === group).forEach(m => {
+          m.marker.getElement().style.display = visible ? '' : 'none';
+        });
+      }
+    }
+
+    function toggleLandmarks(visible) {
+      LANDMARK_MARKERS.filter(m => m.grp === 'landmark').forEach(m => {
+        m.marker.getElement().style.display = visible ? '' : 'none';
+      });
+    }
+
+    function togglePanel(bodyId) {
+      const el = document.getElementById(bodyId);
+      el.classList.toggle('hidden');
+      const chevId = bodyId === 'left-panel-body' ? 'left-chevron' : 'right-chevron';
+      document.getElementById(chevId).textContent = el.classList.contains('hidden') ? '▶' : '▼';
+    }
+
+    // =========================================================================
+    // 7. SCHEDULE RENDERING, MODALS & CSV EXPORT
+    // =========================================================================
+    let currentFilter = 'ALL';
+    let activePopup = null;
+
+    const CAT_LABELS = {
+      surface: { text: '陸面工程／微整地', cls: 'text-sky-300 bg-sky-500/15 border-sky-500/30' },
+      water: { text: '海面浮式／港池 (零填海)', cls: 'text-teal-300 bg-teal-500/15 border-teal-500/30' },
+      underground: { text: '地下隧道／岩洞 (零地面)', cls: 'text-purple-300 bg-purple-500/15 border-purple-500/30' },
+      conservation: { text: '古蹟／生態保護 (零開發)', cls: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30' }
+    };
+
+    function computeTotals() {
+      const surfaceM2 = FACILITIES.filter(f => f.category === 'surface').reduce((s, f) => s + f.areaM2, 0);
+      const waterM2 = FACILITIES.filter(f => f.category === 'water').reduce((s, f) => s + f.areaM2, 0);
+      const underM2 = FACILITIES.filter(f => f.category === 'underground').reduce((s, f) => s + f.areaM2, 0);
+      const conservM2 = FACILITIES.filter(f => f.category === 'conservation').reduce((s, f) => s + f.areaM2, 0);
+      const savedPct = ((1 - surfaceM2 / 5250000) * 100).toFixed(1);
+      return { surfaceM2, waterM2, underM2, conservM2, savedPct };
+    }
+
+    function filterZone(zoneKey) {
+      currentFilter = zoneKey;
+      document.querySelectorAll('.zone-tab').forEach(btn => {
+        btn.classList.remove('bg-sky-600', 'text-white');
+      });
+      const active = document.getElementById(`tab-${zoneKey}`);
+      if (active) active.classList.add('bg-sky-600', 'text-white');
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      const { surfaceM2, waterM2, underM2, savedPct } = computeTotals();
+      document.getElementById('kpi-surface').textContent = `${(surfaceM2 / 1e6).toFixed(3)} km²`;
+      document.getElementById('kpi-surface-ha').textContent = `${(surfaceM2 / 1e4).toFixed(2)} ha (${Math.round(surfaceM2).toLocaleString()} m²)`;
+      document.getElementById('kpi-saved').textContent = `慳地 ${savedPct}%`;
+      document.getElementById('kpi-water').textContent = `${(waterM2 / 1e4).toFixed(2)} ha (${Math.round(waterM2).toLocaleString()} m²)`;
+      document.getElementById('kpi-underground').textContent = `${(underM2 / 1e4).toFixed(2)} ha (${Math.round(underM2).toLocaleString()} m²)`;
+
+      const zones = [
+        { key: 'Zone P', title: '✨ Zone P｜太空客運大樓・穿山專列・登機臂', badge: 'text-emerald-200 bg-emerald-500/25' },
+        { key: 'Zone F', title: '✨ Zone F｜支架停放庫・預冷站・分流路網', badge: 'text-amber-200 bg-amber-500/25' },
+        { key: 'Zone A', title: 'Zone A｜山前東南發射・回收・過冷', badge: 'text-orange-300 bg-orange-500/20' },
+        { key: 'Zone B', title: 'Zone B｜貫山管廊・岩洞控制・消防', badge: 'text-purple-300 bg-purple-500/20' },
+        { key: 'Zone C', title: 'Zone C｜山後製氧・電廠・FSU・海纜', badge: 'text-sky-300 bg-sky-500/20' },
+        { key: 'Zone D', title: 'Zone D｜碼頭・防波堤・港池・機坪', badge: 'text-slate-300 bg-slate-500/20' },
+        { key: 'Zone E', title: 'Zone E｜古蹟與生態保育排除區', badge: 'text-teal-300 bg-teal-500/20' }
+      ].filter(z => currentFilter === 'ALL' || z.key === currentFilter);
+
+      const container = document.getElementById('schedule-list');
+      container.innerHTML = zones.map(z => {
+        const items = FACILITIES.filter(f => f.zone === z.key);
+        return `
+          <div class="rounded-lg border border-slate-700/70 bg-slate-900/65 overflow-hidden">
+            <div class="px-2.5 py-1.5 bg-slate-800/85 border-b border-slate-700/60 flex items-center justify-between">
+              <span class="font-bold text-[11px] text-slate-100">${z.title}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded font-mono-num ${z.badge}">${items.length} 項</span>
+            </div>
+            <div class="divide-y divide-slate-800/90">
+              ${items.map(f => `
+                <div onclick="focusFacility('${f.id}', true)" class="px-2.5 py-2 hover:bg-slate-800/80 cursor-pointer flex items-center justify-between gap-2 transition">
+                  <div class="min-w-0">
+                    <div class="font-semibold text-slate-100 truncate flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full shrink-0" style="background:${f.color}"></span>
+                      <span class="truncate">${f.name}</span>
+                    </div>
+                    <div class="text-[10px] text-slate-400 font-mono-num truncate pl-3.5">${f.dims}</div>
+                  </div>
+                  <div class="text-right shrink-0 font-mono-num">
+                    <div class="font-bold text-white">${Math.round(f.areaM2).toLocaleString()} m²</div>
+                    <div class="text-[10px] text-slate-400">${(f.areaM2 / 1e4).toFixed(2)} ha</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function focusFacility(facId, shouldFly = true) {
+      const f = FACILITIES.find(x => x.id === facId);
+      if (!f) return;
+      if (shouldFly && f.camera) {
+        map.flyTo({ ...f.camera, duration: 1100, essential: true });
+      }
+      const cat = CAT_LABELS[f.category];
+      if (activePopup) activePopup.remove();
+      activePopup = new maplibregl.Popup({ offset: 14 })
+        .setLngLat(f.center)
+        .setHTML(`
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${f.color}"></span>
+              <div class="font-bold text-xs text-white leading-snug">${f.name}</div>
+            </div>
+            <div class="inline-block text-[10px] px-2 py-0.5 rounded border ${cat.cls}">${cat.text}</div>
+            <div class="text-[11px] font-mono-num text-sky-300 bg-slate-800/90 px-2.5 py-1.5 rounded-lg border border-slate-700/70">
+              <div>${f.dims}</div>
+              <div class="text-white font-semibold mt-0.5">實算面積：${Math.round(f.areaM2).toLocaleString()} m² (${(f.areaM2 / 1e4).toFixed(2)} ha)</div>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">${f.desc}</p>
+          </div>
+        `)
+        .addTo(map);
+    }
+
+    // Flow Explanation Modal Controls
+    function openFlowModal(tab = 'pax') {
+      document.getElementById('flow-modal').classList.remove('hidden');
+      switchFlowTab(tab);
+    }
+    function closeFlowModal() {
+      document.getElementById('flow-modal').classList.add('hidden');
+    }
+    function switchFlowTab(tab) {
+      const isPax = tab === 'pax';
+      document.getElementById('flow-content-pax').classList.toggle('hidden', !isPax);
+      document.getElementById('flow-content-cradle').classList.toggle('hidden', isPax);
+      document.getElementById('ftab-pax').className = isPax
+        ? 'px-3.5 py-2 rounded-t-lg text-xs font-bold bg-emerald-600/90 text-white border-t border-x border-emerald-400/50'
+        : 'px-3.5 py-2 rounded-t-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white border-t border-x border-slate-700/70';
+      document.getElementById('ftab-cradle').className = !isPax
+        ? 'px-3.5 py-2 rounded-t-lg text-xs font-bold bg-amber-600/90 text-white border-t border-x border-amber-400/50'
+        : 'px-3.5 py-2 rounded-t-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white border-t border-x border-slate-700/70';
+    }
+
+    // Area Table Modal & CSV
+    function openTableModal() {
+      const tbody = document.getElementById('modal-table-body');
+      tbody.innerHTML = FACILITIES.map(f => {
+        const cat = CAT_LABELS[f.category];
+        return `
+          <tr class="hover:bg-slate-800/60 cursor-pointer transition" onclick="closeTableModal(); focusFacility('${f.id}', true);">
+            <td class="py-2 px-3 font-mono-num whitespace-nowrap">
+              <span class="inline-block w-2 h-2 rounded-full mr-1.5" style="background:${f.color}"></span>
+              <span class="font-semibold text-white">${f.id}</span> <span class="text-slate-400 text-[10px]">(${f.zone})</span>
+            </td>
+            <td class="py-2 px-3 font-semibold text-slate-100">${f.name}</td>
+            <td class="py-2 px-3 whitespace-nowrap"><span class="text-[10px] px-2 py-0.5 rounded border ${cat.cls}">${cat.text}</span></td>
+            <td class="py-2 px-3 font-mono-num text-[11px] text-slate-300">${f.dims}</td>
+            <td class="py-2 px-3 font-mono-num text-right text-white font-semibold">${Math.round(f.areaM2).toLocaleString()}</td>
+            <td class="py-2 px-3 font-mono-num text-right text-sky-300">${(f.areaM2 / 1e4).toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const { surfaceM2, waterM2, underM2, conservM2, savedPct } = computeTotals();
+      document.getElementById('modal-table-foot').innerHTML = `
+        <tr>
+          <td colspan="4" class="py-2.5 px-3 text-sky-300">合計｜陸面工程／微整地總面積（含客運大樓與支架路網，比舊 5.25 km² 填海仍慳地 ${savedPct}%）</td>
+          <td class="py-2.5 px-3 font-mono-num text-right">${Math.round(surfaceM2).toLocaleString()} m²</td>
+          <td class="py-2.5 px-3 font-mono-num text-right text-sky-300">${(surfaceM2 / 1e4).toFixed(2)} ha</td>
+        </tr>
+        <tr class="text-teal-300 font-medium text-[11px] bg-slate-900/60">
+          <td colspan="4" class="py-1.5 px-3">另計｜海上浮式 FSU 及大氹遮蔽港池水域（零填海）</td>
+          <td class="py-1.5 px-3 font-mono-num text-right">${Math.round(waterM2).toLocaleString()} m²</td>
+          <td class="py-1.5 px-3 font-mono-num text-right">${(waterM2 / 1e4).toFixed(2)} ha</td>
+        </tr>
+        <tr class="text-purple-300 font-medium text-[11px] bg-slate-900/60">
+          <td colspan="4" class="py-1.5 px-3">另計｜地下隧道與岩洞（B1 油管＋B2 控制/水庫＋P2 乘客專列＋P3 地下登機廳）</td>
+          <td class="py-1.5 px-3 font-mono-num text-right">${Math.round(underM2).toLocaleString()} m²</td>
+          <td class="py-1.5 px-3 font-mono-num text-right">${(underM2 / 1e4).toFixed(2)} ha</td>
+        </tr>
+        <tr class="text-emerald-300 font-medium text-[11px] bg-slate-900/60">
+          <td colspan="4" class="py-1.5 px-3">另計｜法定古蹟與生態保育排除區（100% 保留零開發）</td>
+          <td class="py-1.5 px-3 font-mono-num text-right">${Math.round(conservM2).toLocaleString()} m²</td>
+          <td class="py-1.5 px-3 font-mono-num text-right">${(conservM2 / 1e4).toFixed(2)} ha</td>
+        </tr>
+      `;
+      document.getElementById('table-modal').classList.remove('hidden');
+    }
+
+    function closeTableModal() {
+      document.getElementById('table-modal').classList.add('hidden');
+    }
+
+    function generateCSV() {
+      const header = ['編號', '分區', '設施名稱', '用地性質', '尺寸與規格', '面積(m2)', '面積(ha)'];
+      const rows = FACILITIES.map(f => [
+        f.id, f.zone, `"${f.name}"`, `"${CAT_LABELS[f.category].text}"`,
+        `"${f.dims}"`, Math.round(f.areaM2), (f.areaM2 / 1e4).toFixed(3)
+      ].join(','));
+      return '\uFEFF' + [header.join(','), ...rows].join('\n');
+    }
+
+    function copyScheduleCSV() {
+      const ta = document.createElement('textarea');
+      ta.value = generateCSV();
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製完整 v3.0 面積表 CSV 到剪貼簿！');
+      } catch (e) {
+        showToast('複製失敗，請改用下載 CSV。');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadScheduleCSV() {
+      const blob = new Blob([generateCSV()], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'potai_starship_spaceport_v3_area_schedule.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載 v3.0 CSV 面積總表！');
+    }
+
+    renderSchedule();
+
+    // =========================================================================
+    // 8. INTERACTIVE GEODESIC MEASURE TOOL
+    // =========================================================================
+    let measureActive = false;
+    let measurePts = [];
+
+    function toggleMeasure() {
+      measureActive = !measureActive;
+      const btn = document.getElementById('btn-measure');
+      const hud = document.getElementById('measure-hud');
+      const mapEl = document.getElementById('map');
+
+      if (measureActive) {
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-600 text-white border border-amber-400/60 transition whitespace-nowrap';
+        hud.classList.remove('hidden');
+        mapEl.classList.add('measure-cursor');
+      } else {
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/70 transition whitespace-nowrap';
+        hud.classList.add('hidden');
+        mapEl.classList.remove('measure-cursor');
+        clearMeasure();
+      }
+    }
+
+    function undoMeasure() { measurePts.pop(); updateMeasureGeoJSON(); }
+    function clearMeasure() { measurePts = []; updateMeasureGeoJSON(); }
+
+    map.on('click', (e) => {
+      if (!measureActive) return;
+      measurePts.push([e.lngLat.lng, e.lngLat.lat]);
+      updateMeasureGeoJSON();
+    });
+
+    function updateMeasureGeoJSON() {
+      const features = measurePts.map(pt => ({ type: 'Feature', geometry: { type: 'Point', coordinates: pt } }));
+      let totalDist = 0;
+      if (measurePts.length >= 2) {
+        totalDist = polylineLengthM(measurePts);
+        features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: measurePts } });
+      }
+      const areaWrap = document.getElementById('meas-area-wrap');
+      if (measurePts.length >= 3) {
+        const ring = [...measurePts, measurePts[0]];
+        const area = calcAreaM2(ring);
+        features.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] } });
+        areaWrap.classList.remove('hidden');
+        document.getElementById('meas-area').textContent = `${Math.round(area).toLocaleString()} m² (${(area / 1e4).toFixed(2)} ha)`;
+      } else {
+        areaWrap.classList.add('hidden');
+      }
+      document.getElementById('meas-dist').textContent = totalDist >= 1000
+        ? `${(totalDist / 1000).toFixed(2)} km (${Math.round(totalDist)} m)`
+        : `${Math.round(totalDist)} m`;
+      if (map.getSource('measure-src')) {
+        map.getSource('measure-src').setData({ type: 'FeatureCollection', features });
+      }
+    }
+
+    // =========================================================================
+    // 9. EXPANDABLE 3D GRADE-SEPARATION CROSS-SECTION (A–A', 1,800m)
+    // =========================================================================
+    let sectionScale = 1;
+
+    function toggleSectionDrawer() {
+      const drawer = document.getElementById('section-drawer');
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) renderCrossSection();
+    }
+
+    function setSectionScale(s) {
+      sectionScale = s;
+      document.getElementById('btn-sec-1x').className = s === 1
+        ? 'px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-600 text-white'
+        : 'px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-700 text-slate-300 hover:text-white';
+      document.getElementById('btn-sec-2x').className = s === 2
+        ? 'px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-600 text-white'
+        : 'px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-700 text-slate-300 hover:text-white';
+      renderCrossSection();
+    }
+
+    function renderCrossSection() {
+      const x0 = 58;
+      const pxX = 1144 / 1800;
+      const pxY = sectionScale === 1 ? 0.35 : 0.62;
+      const seaY = 202;
+
+      const X = m => x0 + m * pxX;
+      const Y = elev => seaY - elev * pxY;
+
+      const pts = [
+        [0, -22], [180, -16], [260, 6], [560, 14], [700, 100],
+        [870, 215], [975, 242], [1095, 182], [1220, 62],
+        [1295, 12], [1585, 12], [1645, -16], [1800, -26]
+      ];
+      const poly = pts.map(([m, e]) => `${X(m)},${Y(e)}`).join(' ') + ` ${X(1800)},252 ${X(0)},252`;
+
+      document.getElementById('section-svg').innerHTML = `
+        <!-- Sea & Elevation Grid -->
+        <rect x="0" y="${seaY}" width="1260" height="${260 - seaY}" fill="#0c4a6e" fill-opacity="0.58"/>
+        <line x1="40" y1="${seaY}" x2="1220" y2="${seaY}" stroke="#38bdf8" stroke-width="1.5"/>
+        ${[0, 100, 200].map(e => `
+          <line x1="50" y1="${Y(e)}" x2="1220" y2="${Y(e)}" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+          <text x="44" y="${Y(e) + 4}" font-size="10" fill="#94a3b8" font-family="JetBrains Mono" text-anchor="end">${e}m</text>
+        `).join('')}
+
+        <!-- Po Toi Granite Mountain -->
+        <polygon points="${poly}" fill="#334155" stroke="#94a3b8" stroke-width="1.8"/>
+
+        <!-- DEEP UNDERGROUND P2 PASSENGER APM TUNNEL (-22m -> straight into P3 Tower Elevator) -->
+        <line x1="${X(355)}" y1="${Y(12)}" x2="${X(430)}" y2="${Y(-22)}" stroke="#34d399" stroke-width="4.5"/>
+        <line x1="${X(430)}" y1="${Y(-22)}" x2="${X(1488)}" y2="${Y(-22)}" stroke="#34d399" stroke-width="4.5" stroke-dasharray="9,3"/>
+        <line x1="${X(1488)}" y1="${Y(-22)}" x2="${X(1488)}" y2="${Y(122)}" stroke="#34d399" stroke-width="3.5"/>
+        <rect x="${X(1468)}" y="${Y(-10)}" width="34" height="14" rx="2" fill="#065f46" stroke="#6ee7b7" stroke-width="1.2"/>
+        <text x="${X(960)}" y="${Y(-22) + 14}" font-size="9.5" font-weight="700" fill="#6ee7b7" text-anchor="middle">🚇 P2 獨立貫山乘客專列隧道（地下 -25m，完全避開油管與地面支架）</text>
+
+        <!-- B1 Cryo Pipe Tunnel (+18m) & B2 Cavern LCC/Water Reservoir -->
+        <line x1="${X(520)}" y1="${Y(18)}" x2="${X(1320)}" y2="${Y(18)}" stroke="#a855f7" stroke-width="4" stroke-dasharray="7,4"/>
+        <rect x="${X(900)}" y="${Y(72)}" width="58" height="18" rx="3" fill="#7c3aed" stroke="#e9d5ff" stroke-width="1.2"/>
+        <rect x="${X(970)}" y="${Y(68)}" width="46" height="16" rx="3" fill="#0284c7" stroke="#bae6fd" stroke-width="1.2"/>
+        <text x="${X(929)}" y="${Y(72) - 4}" font-size="9" font-weight="700" fill="#d8b4fe" text-anchor="middle">B2 控制中心</text>
+        <text x="${X(993)}" y="${Y(68) - 4}" font-size="9" font-weight="700" fill="#7dd3fc" text-anchor="middle">4萬m³水庫</text>
+        <text x="${X(820)}" y="${Y(18) - 4}" font-size="8.5" font-weight="600" fill="#c084fc" text-anchor="middle">B1 低溫油管隧道</text>
+
+        <!-- NW D2 Ferry Pier + P1 Passenger Terminal + D3 Helipad -->
+        <rect x="${X(185)}" y="${Y(10)}" width="42" height="6" fill="#0284c7"/>
+        <text x="${X(206)}" y="${Y(22)}" font-size="9" font-weight="700" fill="#38bdf8" text-anchor="middle">D2 客輪碼頭</text>
+        <!-- Covered Walkway -->
+        <line x1="${X(227)}" y1="${Y(12)}" x2="${X(305)}" y2="${Y(18)}" stroke="#6ee7b7" stroke-width="3.5"/>
+        <!-- P1 Terminal Building -->
+        <rect x="${X(305)}" y="${Y(34)}" width="${105 * pxX}" height="${22 * pxY}" rx="3" fill="#10b981" stroke="#a7f3d0" stroke-width="1.4"/>
+        <text x="${X(358)}" y="${Y(44)}" font-size="10" font-weight="700" fill="#6ee7b7" text-anchor="middle">🛫 P1 太空客運大樓</text>
+        <!-- C1 ASU & C2 Power in Background -->
+        <rect x="${X(455)}" y="${Y(56)}" width="${85 * pxX}" height="${44 * pxY}" fill="#0ea5e9" fill-opacity="0.72" stroke="#bae6fd" stroke-width="1"/>
+        <text x="${X(498)}" y="${Y(66)}" font-size="9" font-weight="700" fill="#7dd3fc" text-anchor="middle">Zone C 製氧/電廠</text>
+
+        <!-- Peak 242m -->
+        <text x="${X(975)}" y="${Y(242) - 8}" font-size="11" font-weight="700" fill="#4ade80" text-anchor="middle">▲ 蒲台主峰 242m（隔音防爆山牆：保護西側客運大樓）</text>
+
+        <!-- Surface Zone F: F1 Cradle Depot & F2 Cryo-Proof Prep Bay (Elev +12m) -->
+        <rect x="${X(1295)}" y="${Y(28)}" width="${64 * pxX}" height="${16 * pxY}" fill="#d97706" stroke="#fde68a" stroke-width="1.2"/>
+        <text x="${X(1327)}" y="${Y(38)}" font-size="9" font-weight="700" fill="#fde68a" text-anchor="middle">F1/F2 支架整備</text>
+        <!-- Surface Cradle carrying Starship moving on outer road -->
+        <rect x="${X(1388)}" y="${Y(24)}" width="24" height="7" fill="#f59e0b" stroke="#fef08a" stroke-width="1"/>
+        <rect x="${X(1396)}" y="${Y(74)}" width="7" height="${50 * pxY}" fill="#e2e8f0"/>
+        <text x="${X(1400)}" y="${Y(84)}" font-size="9" font-weight="700" fill="#fbbf24" text-anchor="middle">地面支架(+12m)</text>
+
+        <!-- Pad A: 146m Mechazilla Tower + 110m Passenger Access Arm (CAA) + 121m Starship -->
+        <rect x="${X(1485)}" y="${Y(158)}" width="9" height="${146 * pxY}" fill="#f97316" stroke="#ffedd5" stroke-width="1"/>
+        <rect x="${X(1510)}" y="${Y(133)}" width="7" height="${121 * pxY}" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+        <!-- 110m Enclosed Passenger Boarding Arm (CAA) -->
+        <line x1="${X(1494)}" y1="${Y(115)}" x2="${X(1510)}" y2="${Y(115)}" stroke="#34d399" stroke-width="4.5"/>
+        <text x="${X(1528)}" y="${Y(152)}" font-size="9.5" font-weight="700" fill="#fb923c">146m 筷子發射回收塔</text>
+        <text x="${X(1528)}" y="${Y(118)}" font-size="10" font-weight="700" fill="#6ee7b7">🌉 110m 乘客登機臂 (CAA)</text>
+        <text x="${X(1528)}" y="${Y(96)}" font-size="9.5" font-weight="700" fill="#f8fafc">121m Starship 全箭</text>
+        <!-- Flame Trench -->
+        <polygon points="${X(1515)},${Y(12)} ${X(1600)},${Y(12)} ${X(1630)},${Y(-10)} ${X(1532)},${Y(0)}" fill="#ea580c" fill-opacity="0.72"/>
+        <text x="${X(1612)}" y="${Y(22)}" font-size="9" font-weight="700" fill="#fdba74">導流槽＋降噪</text>
+
+        <!-- Axis Labels -->
+        <text x="${X(25)}" y="246" font-size="10" font-weight="700" fill="#6ee7b7">↖ 西北背風客運區 (A')</text>
+        <text x="${X(1760)}" y="246" font-size="10" font-weight="700" fill="#fdba74" text-anchor="end">東南 135° 南海公海發射方向 (A) ↗</text>
+      `;
+    }
+  </script>
+</body>
+</html>
